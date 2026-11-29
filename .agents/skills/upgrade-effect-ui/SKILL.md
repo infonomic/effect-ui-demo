@@ -20,7 +20,7 @@ other as a peer, and a mixed pair fails to resolve.
    `gh api repos/Effect-TS/ui/compare/<old>...<new> --jq '.commits[].commit.message'`,
    and the `.changeset/` entries in that range. List for the user: renamed or
    removed APIs, changed option shapes, new `tsconfig` requirements, and changes
-   to the `#dev` / `#hot` package imports (which `scripts/build.ts` maps).
+   to the `#dev` / `#hot` package imports (which Vite resolves by condition).
 3. **Update both packages together** to the target SHA:
 
    ```sh

@@ -2,9 +2,9 @@
   "version": "0.0.1",
   "configurations": [
     {
-      "name": "start",
-      "runtimeExecutable": "bash",
-      "runtimeArgs": ["-c", "pnpm build && pnpm start"],
+      "name": "dev",
+      "runtimeExecutable": "pnpm",
+      "runtimeArgs": ["dev"],
       "port": 5173
     }
   ]

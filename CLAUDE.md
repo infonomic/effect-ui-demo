@@ -26,8 +26,8 @@ The `effect-ui` Claude skill points at the Effect UI guide that ships in
 conventional-commits reference Claude reads is
 `.claude/rules/conventional-commits.md`, a copy of the `.agents/` one.
 
-`.claude/launch.json` defines a `start` run configuration (build, then serve on
-port 5173).
+`.claude/launch.json` defines a `dev` run configuration (`pnpm dev` on port
+5173).
 
 ## Standing Instructions
 

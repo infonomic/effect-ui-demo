@@ -3,9 +3,10 @@
   "version": "1.0.0",
   "description": "",
   "scripts": {
-    "clean": "rm -rf build",
-    "build": "node scripts/build.ts",
-    "start": "node scripts/serve.ts",
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "clean": "rm -rf dist",
     "typecheck": "tsc --noEmit",
     "lint": "biome check --write --diagnostic-level=error",
     "lint:check": "biome check --diagnostic-level=error"
@@ -24,7 +25,8 @@
   "type": "module",
   "devDependencies": {
     "@biomejs/biome": "^2.6.9",
-    "typescript": "^7.0.2"
+    "typescript": "^7.0.2",
+    "vite": "^8.4.0"
   },
   "dependencies": {
     "@effect/ui": "https://pkg.pr.new/Effect-TS/ui/@effect/ui@1b89db4",

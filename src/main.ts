@@ -1,3 +1,5 @@
+import './style.css'
+
 import { Effect, Layer } from 'effect'
 import { BrowserHost } from '@effect/ui/html'
 

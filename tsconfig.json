@@ -9,7 +9,7 @@
     // See also https://aka.ms/tsconfig/module
     "module": "nodenext",
     "target": "esnext",
-    "types": [],
+    "types": ["vite/client"],
     "lib": ["ESNext", "DOM", "DOM.Iterable"],
     // For nodejs:
     // "lib": ["esnext"],
@@ -42,10 +42,9 @@
     "moduleDetection": "force",
     "skipLibCheck": true,
 
-    // Browser site: tsc type checks; tsconfig.build.json emits to build/
+    // Browser site: tsc only type checks; Vite builds
     "noEmit": true,
-    "allowImportingTsExtensions": true,
-    "rewriteRelativeImportExtensions": true
+    "allowImportingTsExtensions": true
   },
   "include": ["src"]
 }

@@ -8,9 +8,9 @@ repository rules here; keep only Claude-specific details in `CLAUDE.md`.
 
 A small example website built with [Effect](https://effect.website) and
 [Effect UI](https://ui.effect.website) (`@effect/ui`, `@effect/ui-kit`): an app
-bar, a hero with two calls to action, an About section, and a footer. It runs
-**without a bundler**: `tsc` compiles `src/`, and a Node script writes an
-import map so the browser loads the packages straight from `node_modules/`.
+bar, a hero with two calls to action, an About section, and a footer. Vite
+serves it in development and bundles it for production; `tsc` only type
+checks.
 
 Effect UI is experimental and in public preview. Its packages are not on npm;
 they are installed from pkg.pr.new snapshots pinned by commit SHA.
@@ -27,23 +27,23 @@ TypeScript 7, Effect 4.
 | `src/components/` | Stateless view functions (`app-bar.ts` exports `AppBar`, and so on), and the shared `links.ts`. |
 | `src/services/` | Platform services (`location-hash.ts` exports `LocationHash`) with their browser Layers. |
 | `src/index.ts` | The original hello-world Effect program; not part of the site. |
-| `scripts/build.ts` | Compiles `src/` to `build/`, walks the module graph, writes the import map into `build/index.html`. |
-| `scripts/serve.ts` | Static server: `build/` at `/`, plus `/node_modules/` for the import map. |
-| `index.html`, `style.css` | Page template (with the `<!-- importmap -->` placeholder) and the site styles. |
-| `tsconfig.json`, `tsconfig.build.json` | Type checking (no emit) and the emitting build config. |
+| `src/style.css` | The site styles, imported by `src/main.ts`. |
+| `index.html` | Vite's entry page; loads `/src/main.ts`. |
+| `tsconfig.json` | Type checking only (`noEmit`); Vite does the build. |
 
 ## Running Locally
 
 ```sh
 pnpm install
-pnpm build
-pnpm start          # http://localhost:5173 (set PORT to change it)
+pnpm dev            # http://localhost:5173
+pnpm build          # bundles to dist/
+pnpm preview        # serves dist/ on http://localhost:4173
 ```
 
 ## Commands
 
 ```sh
-pnpm build          pnpm start          pnpm clean
+pnpm dev            pnpm build          pnpm preview        pnpm clean
 pnpm typecheck      pnpm lint           pnpm lint:check
 ```
 
@@ -79,16 +79,11 @@ tests yet. Verification is lint, typecheck, build, and serving the build (the
   `upgrade-effect-ui` skill. pnpm's unmet-peer warning for them is expected.
 - **`strict` and `exactOptionalPropertyTypes` are required** by Effect UI;
   without the second, component types are inferred too widely.
-- **The import map is generated.** Never edit `build/index.html`. A bare
-  specifier the browser can't resolve means `scripts/build.ts` missed it; fix
-  the script, not the output.
-- **`#dev` and `#hot` are `@effect/ui`'s private package imports.** The build
-  maps them to the development targets (`devOn.js`, `hotOn.js`) in an import
-  map scope.
-- **`npx` is blocked here** by `devEngines` (pnpm only). Use `pnpm exec`, or
-  call `node_modules/.bin/<tool>` from scripts.
-- **No bundler means many requests.** The page loads about 630 modules one by
-  one: fine for development, slow for production.
+- **`#dev` and `#hot` are `@effect/ui`'s private package imports.** Vite
+  resolves them by condition: the development targets under `pnpm dev`, the
+  production ones (`devOff.js`, `hotOff.js`) under `pnpm build`. Don't alias
+  them.
+- **`npx` is blocked here** by `devEngines` (pnpm only). Use `pnpm exec`.
 - **Subscriptions read services, never globals.** The Effect UI guide requires
   a subscription's source to be a service or the clock, so it can be tested;
   see `src/services/location-hash.ts`.

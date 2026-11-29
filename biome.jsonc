@@ -7,7 +7,7 @@
   },
   "files": {
     "ignoreUnknown": false,
-    "includes": ["**", "!**/build", "!**/pnpm-lock.yaml"]
+    "includes": ["**", "!**/dist", "!**/pnpm-lock.yaml"]
   },
   "formatter": {
     "enabled": true,
@@ -19,7 +19,7 @@
     "lineWidth": 100,
     "attributePosition": "auto",
     "bracketSpacing": true,
-    "includes": ["**", "!**/dist", "!**/build", "!**/node_modules", "!**/.cache"]
+    "includes": ["**", "!**/dist", "!**/node_modules", "!**/.cache"]
   },
   "assist": {
     "enabled": true,
