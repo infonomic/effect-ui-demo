@@ -1,0 +1,34 @@
+{
+  "name": "hello-effect",
+  "version": "1.0.0",
+  "description": "",
+  "scripts": {
+    "clean": "rm -rf build",
+    "build": "node scripts/build.ts",
+    "start": "node scripts/serve.ts",
+    "typecheck": "tsc --noEmit",
+    "lint": "biome check --write --diagnostic-level=error",
+    "lint:check": "biome check --diagnostic-level=error"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "devEngines": {
+    "packageManager": {
+      "name": "pnpm",
+      "version": "12.23.0",
+      "onFail": "download"
+    }
+  },
+  "packageManager": "pnpm@12.23.0",
+  "type": "module",
+  "devDependencies": {
+    "@biomejs/biome": "^2.6.9",
+    "typescript": "^7.0.2"
+  },
+  "dependencies": {
+    "@effect/ui": "https://pkg.pr.new/Effect-TS/ui/@effect/ui@1b89db4",
+    "@effect/ui-kit": "https://pkg.pr.new/Effect-TS/ui/@effect/ui-kit@1b89db4",
+    "effect": "^4.1.7"
+  }
+}

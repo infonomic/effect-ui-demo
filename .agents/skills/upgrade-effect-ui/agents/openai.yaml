@@ -1,0 +1,4 @@
+interface:
+  display_name: "Upgrade Effect UI"
+  short_description: "Move @effect/ui and @effect/ui-kit to a new snapshot together"
+  default_prompt: "Use $upgrade-effect-ui to upgrade the Effect UI snapshot."

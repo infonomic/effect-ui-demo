@@ -1,0 +1,4 @@
+interface:
+  display_name: "Effect UI Reference"
+  short_description: "Read the installed Effect UI guide before writing UI code"
+  default_prompt: "Use $effect-ui before writing Effect UI code."
