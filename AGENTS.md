@@ -24,6 +24,7 @@ TypeScript 7, Effect 4.
 |---|---|
 | `src/main.ts` | Browser entry: mounts `Site` and provides platform Layers. |
 | `src/site.ts` | Root component: Model, messages, update, the hash subscription, and the page layout. |
+| `src/site.story.test.ts`, `src/site.scene.test.ts` | Vitest tests of `Site`: a Story (update logic) and a Scene (what the view shows). |
 | `src/components/` | Stateless view functions (`app-bar.ts` exports `AppBar`, and so on), and the shared `links.ts`. |
 | `src/services/` | Platform services (`location-hash.ts` exports `LocationHash`) with their browser Layers. |
 | `src/index.ts` | The original hello-world Effect program; not part of the site. |
@@ -45,11 +46,13 @@ pnpm preview        # serves dist/ on http://localhost:4173
 ```sh
 pnpm dev            pnpm build          pnpm preview        pnpm clean
 pnpm typecheck      pnpm lint           pnpm lint:check
+pnpm test           pnpm test:watch
 ```
 
 `pnpm lint` runs Biome with `--write` (safe fixes only, never `--unsafe`), so it
-**modifies files**; `pnpm lint:check` is read-only. There are no automated
-tests yet. Verification is lint, typecheck, build, and serving the build (the
+**modifies files**; `pnpm lint:check` is read-only. `pnpm test` runs Vitest
+over `src/**/*.test.ts` in Node, with no browser and no config file.
+Verification is lint, typecheck, tests, build, and serving the build (the
 `verify` skill).
 
 ## Conventions
@@ -67,6 +70,10 @@ tests yet. Verification is lint, typecheck, build, and serving the build (the
   exports `AppBar`, `location-hash.ts` exports `LocationHash`. This overrides
   the PascalCase file names in the Effect UI guide's examples. Biome's
   `useFilenamingConvention` rule enforces it.
+- **Tests sit next to what they test**, one file per kind:
+  `<name>.story.test.ts` for `update` logic, `<name>.scene.test.ts` for what
+  the view shows, and `<name>.play.test.ts` for a mounted tree with fake
+  Layers. Prefer a Story or a Scene; write few Plays.
 - **Folder layout follows the Effect UI guide** ("Organizing an app" in
   `node_modules/@effect/ui/AGENTS.md`): shared view functions in
   `components/`, services with their Layers in `services/`, platform Layers

@@ -31,6 +31,11 @@ Rules that have bitten this project:
 - `HtmlSubscription.onWindow` covers only `focus` and `blur`. For other window
   events, use `Subscription.make` over a Stream from a service, never a captured
   global (see `src/services/location-hash.ts`).
+- Test a subscription in a Story or Scene by its key: `s.subscriptions` lists
+  the active keys, and `s.subscription('hash', message)` delivers a message as
+  if the stream emitted it. Nothing runs, so no Layer is needed. Testing
+  `@effect/ui-kit` parts is the kit's job: assert on the attributes and text a
+  part leaves in the view, not on its keyboard handling.
 - Platform Layers (such as `LocationHash.browser`) are provided in the entry
   module, `src/main.ts`; domain Layers go on the component with
   `Component.provide`.

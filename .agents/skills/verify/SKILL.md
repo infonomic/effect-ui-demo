@@ -1,6 +1,6 @@
 ---
 name: verify
-description: Use when asked to verify, check, or test a change in this repository, or before reporting a change as complete. Runs lint, typecheck, and the production build, then serves the build and checks it loads. Accepts "quick" to skip the serve check.
+description: Use when asked to verify, check, or test a change in this repository, or before reporting a change as complete. Runs lint, typecheck, the tests, and the production build, then serves the build and checks it loads. Accepts "quick" to skip the serve check.
 ---
 
 # Verifying a change
@@ -13,7 +13,13 @@ and report it.
 ```sh
 pnpm lint:check
 pnpm typecheck
+pnpm test
 ```
+
+`pnpm test` runs the Story and Scene tests with Vitest. A Story or Scene
+fails at the end if a Command is still pending or an event wasn't
+acknowledged, so a failure there can come from a step the test forgot, not
+only a wrong value.
 
 ## 2. Production build
 

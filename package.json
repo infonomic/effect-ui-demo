@@ -9,7 +9,9 @@
     "clean": "rm -rf dist",
     "typecheck": "tsc --noEmit",
     "lint": "biome check --write --diagnostic-level=error",
-    "lint:check": "biome check --diagnostic-level=error"
+    "lint:check": "biome check --diagnostic-level=error",
+    "test": "vitest run",
+    "test:watch": "vitest"
   },
   "keywords": [],
   "author": "",
@@ -25,8 +27,10 @@
   "type": "module",
   "devDependencies": {
     "@biomejs/biome": "^2.6.9",
+    "@effect/vitest": "^4.1.7",
     "typescript": "^7.0.2",
-    "vite": "^8.4.0"
+    "vite": "^8.4.0",
+    "vitest": "^5.1.2"
   },
   "dependencies": {
     "@effect/ui": "https://pkg.pr.new/Effect-TS/ui/@effect/ui@1b89db4",
