@@ -8,8 +8,11 @@ export interface DemoPanelOptions<M, C extends View.Children<M>> {
   readonly id: string
   readonly title: string
   readonly description: string
-  /** Spans two columns of the grid where there is room: for tables, rows of alerts. */
-  readonly wide?: boolean
+  /**
+   * How many grid columns the panel takes: two where there is room (`wide`,
+   * for rows of alerts), or every column (`full`, for tables and code).
+   */
+  readonly span?: 'wide' | 'full'
   readonly children: C
 }
 
@@ -22,7 +25,9 @@ export const DemoPanel = <M, C extends View.Children<M>>(
   options: DemoPanelOptions<M, C>
 ) =>
   h.section
-    .class(`${cardClasses.root()} demo-panel${options.wide === true ? ' demo-panel-wide' : ''}`)
+    .class(
+      `${cardClasses.root()} demo-panel${options.span === undefined ? '' : ` demo-panel-${options.span}`}`
+    )
     .attr('id', options.id)
     .attr('aria-labelledby', `${options.id}-title`)
     .children(

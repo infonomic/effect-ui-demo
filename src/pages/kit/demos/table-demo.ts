@@ -16,7 +16,7 @@ const rows = [
 export const TableDemo = <M>(h: Html.H<M>) =>
   DemoPanel(h, {
     id: 'table',
-    wide: true,
+    span: 'full',
     title: 'Table',
     description: 'Which Effect kit component each uikit stylesheet draws on this page.',
     children: [

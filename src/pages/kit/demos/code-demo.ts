@@ -103,7 +103,7 @@ export const CodeDemoNoDeps = Html.component({
       title: 'Code',
       description:
         'The source of the Tabs panel on this page, highlighted with Prism in the Byline One Light and One Dark palettes.',
-      wide: true,
+      span: 'full',
       children: [
         Tabs(h, {
           props: { value: model.file, tabs: files.map(({ value }) => ({ value })) },

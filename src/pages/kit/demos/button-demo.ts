@@ -34,7 +34,7 @@ const row = <M>(h: Html.H<M>, label: string, buttons: ReadonlyArray<ButtonClassO
 export const ButtonDemo = <M>(h: Html.H<M>) =>
   DemoPanel(h, {
     id: 'button',
-    wide: true,
+    span: 'wide',
     title: 'Button',
     description: 'Variants, intents and sizes from buttonClasses, on the Effect kit Button.',
     children: [

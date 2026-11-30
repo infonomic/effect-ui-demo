@@ -19,7 +19,7 @@ const alerts = [
 export const AlertDemo = <M>(h: Html.H<M>) =>
   DemoPanel(h, {
     id: 'alert',
-    wide: true,
+    span: 'wide',
     title: 'Alert',
     description: 'Intents from alertClasses, laid out as the React Alert lays them out.',
     children: [
