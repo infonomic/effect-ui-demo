@@ -21,7 +21,7 @@ export const DemoPanel = <M, C extends View.Children<M>>(
   h: Html.H<M>,
   options: DemoPanelOptions<M, C>
 ) =>
-  h.article
+  h.section
     .class(`${cardClasses.root()} demo-panel${options.wide === true ? ' demo-panel-wide' : ''}`)
     .attr('id', options.id)
     .attr('aria-labelledby', `${options.id}-title`)

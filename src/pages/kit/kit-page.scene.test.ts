@@ -13,7 +13,7 @@ describe('KitPage scene', () => {
       s.expectMount(LayOutMasonry())
         .expect(HtmlLocator.role('heading', { name: 'Effect UI kit, Infonomic styles', level: 1 }))
         .toHaveText(/Infonomic/)
-        .expect(HtmlLocator.role('article', { name: 'Button' }))
+        .expect(HtmlLocator.role('region', { name: 'Button' }))
         .toHaveAttribute('class', /\binfonomic-card\b/)
         .expect(HtmlLocator.role('group', { name: 'Variants' }))
         .toHaveText(/filled.*gradient/)

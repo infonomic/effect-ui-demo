@@ -30,7 +30,7 @@ const DisplayDemos = Html.component({
     ),
 })
 
-const panel = (name: string) => HtmlLocator.role('article', { name })
+const panel = (name: string) => HtmlLocator.role('region', { name })
 const inPanel = (name: string, locator: Locator.Locator) => Locator.inside(panel(name), locator)
 
 describe('Display demos scene', () => {

@@ -345,11 +345,6 @@
     animation-fill-mode: forwards;
   }
 
-  /* Kit page: the uikit Card sets 18px text; panels use the page's 14px. */
-  .kit-page .infonomic-card {
-    font-size: 0.875rem;
-  }
-
   /* Kit page: lighter card headings and a smaller description. */
   .kit-page .infonomic-card-title {
     font-size: 1.125rem;
