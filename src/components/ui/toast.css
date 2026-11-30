@@ -3,17 +3,34 @@
    * The Effect kit's toast viewport is a manual popover: the browser gives it
    * inset: 0, margin: auto, a border, padding, a background and overflow: auto.
    * The uikit viewport (written for Base UI's plain portalled div) sets only
-   * some of its edges, so the popover's top: 0 would stretch it to the full
-   * height. Undo the popover box; the uikit position class still places it.
+   * the edges it is placed by, so the popover's inset on the opposite edge
+   * would stretch it to the full height. Undo the popover box, and release
+   * only that opposite edge: the uikit position class still sets the other.
    */
   .infonomic-toast-viewport.toast-viewport {
-    top: auto;
     margin: 0;
     border: 0;
     padding: 0;
     background: none;
     overflow: visible;
     color: inherit;
+  }
+
+  .toast-viewport:is(.infonomic-toast-bottom-left, .infonomic-toast-bottom-right) {
+    top: auto;
+  }
+
+  .toast-viewport:is(.infonomic-toast-top-left, .infonomic-toast-top-right) {
+    bottom: auto;
+  }
+
+  /*
+   * A toast past the provider's limit stays in the list, marked data-limited
+   * and inert, until a newer one closes. The uikit, written for Base UI, has
+   * no rule for it, so it would show with a close button nobody can press.
+   */
+  .infonomic-toast-root[data-limited] {
+    display: none;
   }
 
   .infonomic-toast-root .infonomic-toast-close {
@@ -25,5 +42,17 @@
   .infonomic-toast-title {
     align-items: center;
     gap: 0.375rem;
+  }
+}
+
+/*
+ * The popover's own width is fit-content. Below 48rem the uikit places the
+ * viewport with left and right and sets no width, so let it span between
+ * them. In `components`, under the uikit's layer, so its desktop width of
+ * 100% (at most 390px) still wins.
+ */
+@layer components {
+  .infonomic-toast-viewport.toast-viewport {
+    width: auto;
   }
 }
