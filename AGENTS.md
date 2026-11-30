@@ -21,8 +21,10 @@ they are installed from pkg.pr.new snapshots pinned by commit SHA.
 
 ## Repo Map
 
-A single pnpm package. Node 26, pnpm 12 (pinned by `packageManager`),
-TypeScript 7, Effect 4.
+A single pnpm package. pnpm 12 (pinned by `packageManager`), TypeScript 7,
+Effect 4. Node 22.12 or later, excluding the odd-numbered 23 and 25 lines
+(`engines` in `package.json`; Vitest sets the floor). Development is on
+Node 26, and 22 and 24 have not been run here.
 
 | Path | What it is |
 |---|---|
