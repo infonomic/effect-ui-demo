@@ -33,10 +33,10 @@ Node 26, and 22 and 24 have not been run here.
 | `src/site.ts` | Root component: holds the route and `#hash` (for the nav highlight), and picks the page. |
 | `src/pages/home-page.ts` | The page at `/`: hero and About. |
 | `src/pages/kit/kit-page.ts` | The page at `/kit`: a grid of demo panels (`demo-panel.ts`, a uikit Card), packed as masonry by the `lay-out-masonry.ts` mount. |
-| `src/pages/kit/demos/` | One demo per file: a stateful component, or a view function for static markup. |
+| `src/pages/kit/demos/` | One demo per file: a stateful component that holds the demo's state, or a view function for static markup. Each draws its component with the adapter from `src/components/ui/`. |
 | `src/services/` | Platform services with their browser Layers: `color-theme.ts` (`ColorTheme`: the `.dark` class, the saved choice, the OS setting) and `clipboard.ts` (`Clipboard`: writing text). |
 | `src/components/` | Shared stateless view functions (`app-bar.ts` exports `AppBar`, and so on) and the nav's `links.ts`. |
-| `src/components/ui/` | Adapters: an `@effect/ui-kit` component drawn with `@infonomic/uikit` classes (`button.ts`, `modal.ts`), the uikit's status and close icons (`intent-icon.ts`), and `code-block.ts`: Prism-highlighted code in the Byline One Light and One Dark palettes, with a copy button. |
+| `src/components/ui/` | The site's component kit, one adapter per file: an `@effect/ui-kit` component drawn with `@infonomic/uikit` classes (`tabs.ts`, `select.ts`, `checkbox.ts`, ...), or uikit markup with no kit behaviour (`alert.ts`, `badge.ts`, `table.ts`, ...). The table on `/kit` lists them all. Also the uikit's icons (`intent-icon.ts`, `check-icon.ts`), `defined.ts` for passing optional options through, and `code-block.ts`: Prism-highlighted code in the Byline One Light and One Dark palettes, with a copy button. |
 | `src/assets/` | Static assets bundled by Vite, such as the Effect logo used for the app bar branding. |
 | `src/index.ts` | The original hello-world Effect program; not part of the site. |
 | `src/style.css` | Imports the uikit's global CSS, then the site styles in `@layer components`. |
@@ -97,6 +97,15 @@ script. Only deploy when asked to.
   `node_modules/@effect/ui/AGENTS.md`): shared view functions in
   `components/`, services with their Layers in `services/`, platform Layers
   provided only in the entry module.
+- **Components are stateless adapters in `src/components/ui/`**, so any page
+  can use them. An adapter is a view function, generic in the caller's
+  message type: it takes controlled values (`open`, `value`) and the messages
+  to send (`onRequestClose: () => Msg`, `onPick: (value) => Msg`), and owns
+  the markup and the uikit classes. The caller holds the state. Rows such as
+  items and tabs go in as data; content goes in as `View.Input`, or through a
+  function for a panel only drawn while it shows. An adapter that wraps a kit
+  component of the same name imports it with an alias
+  (`Select as KitSelect`). The `/kit` demos only hold state and lay out.
 
 ## Styling
 
@@ -128,8 +137,12 @@ script. Only deploy when asked to.
   importing its component (`prismjs/components/prism-<lang>.js`) and declaring
   it in `src/types/prismjs-components.d.ts`. The Code panel shows real files
   through Vite `?raw` imports.
+- **An adapter's CSS** goes in `src/components/ui/<name>.css`, imported by the
+  adapter and wrapped in a named layer: rules that every use of the component
+  needs, such as resetting a kit positioner's popover box.
 - **A demo's own CSS** goes in `src/pages/kit/demos/<name>-demo.css`, imported
-  by the demo and wrapped in a named layer.
+  by the demo and wrapped in a named layer: layout and sizing for that demo
+  only.
 
 ## Things That Bite
 
