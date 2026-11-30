@@ -52,7 +52,6 @@ export const KitPage = Html.component({
           ),
         h.div.class('demo-grid').onMount(LayOutMasonry()).children(
           ButtonDemo(h),
-          CodeDemo(h, {}),
           TabsDemo(h, {}),
           AccordionDemo(h, {}),
           // Forms
@@ -74,7 +73,9 @@ export const KitPage = Html.component({
           AlertDemo(h),
           LoadersDemo(h),
           ScrollAreaDemo(h),
-          TableDemo(h)
+          TableDemo(h),
+          // Code
+          CodeDemo(h, {})
         )
       ),
 })
