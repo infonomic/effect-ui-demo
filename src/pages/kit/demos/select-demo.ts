@@ -93,7 +93,7 @@ export const SelectDemo = Html.component({
           view: (select) =>
             h.div.class(selectClasses.container).children(
               select
-                .label(h.div.class(`${labelClasses.root({ size: 'sm' })} select-label`))
+                .label(h.div.class(`${labelClasses.root({ size: 'md' })} select-label`))
                 .children('Fruit'),
               select
                 .trigger(
@@ -106,7 +106,7 @@ export const SelectDemo = Html.component({
                   select.icon(h.span.class('select-demo-chevron')).children(Chevron(h))
                 ),
               select.positioner(h.div.class(selectClasses.positioner)).children(
-                select.popup(h.div.class(selectClasses.popup({ size: 'sm' }))).children(
+                select.popup(h.div.class(selectClasses.popup({ size: 'md' }))).children(
                   fruits.map((fruit) =>
                     select
                       .item({ element: h.div.class(selectClasses.item), value: fruit.value })

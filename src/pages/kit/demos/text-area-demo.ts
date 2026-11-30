@@ -44,7 +44,7 @@ export const TextAreaDemo = Html.component({
           view: (field) =>
             field.root(h.div.class(inputClasses.wrapper)).children(
               field
-                .label(h.label.class(`${labelClasses.root({ size: 'sm' })} ${inputClasses.label}`))
+                .label(h.label.class(`${labelClasses.root({ size: 'md' })} ${inputClasses.label}`))
                 .children('Bio'),
               field
                 .control(h.textarea.class(textAreaClasses({ variant: 'outlined', error: tooLong })))
@@ -53,11 +53,11 @@ export const TextAreaDemo = Html.component({
                 .on('input', ({ value }) => TextAreaDemoMessage.UpdatedBioTextArea({ value })),
               field
                 .description(
-                  h.p.class(`${helpTextClasses({ size: 'sm' })} ${inputClasses.helpText}`)
+                  h.p.class(`${helpTextClasses({ size: 'md' })} ${inputClasses.helpText}`)
                 )
                 .children(`${model.bio.length} / ${LIMIT}`),
               field
-                .error(h.p.class(errorTextClasses({ size: 'sm' })))
+                .error(h.p.class(errorTextClasses({ size: 'md' })))
                 ?.children(`Keep it to ${LIMIT} characters.`)
             ),
         }),

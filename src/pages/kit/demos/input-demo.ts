@@ -59,12 +59,12 @@ const TextField = (h: Html.H<InputDemoMessage>, options: TextFieldOptions) => {
     view: (field) =>
       field.root(h.div.class(inputClasses.wrapper)).children(
         field
-          .label(h.label.class(`${labelClasses.root({ size: 'sm' })} ${inputClasses.label}`))
+          .label(h.label.class(`${labelClasses.root({ size: 'md' })} ${inputClasses.label}`))
           .children(options.label),
         h.div.class(inputClasses.container).children(
           Input(h, {
             element: field.control(
-              h.input.class(inputClasses.root({ size: 'sm', error: invalid }))
+              h.input.class(inputClasses.root({ size: 'md', error: invalid }))
             ),
             props: { value: options.value, disabled },
             ...(options.onUpdate === undefined
@@ -75,9 +75,9 @@ const TextField = (h: Html.H<InputDemoMessage>, options: TextFieldOptions) => {
         options.help === undefined
           ? null
           : field
-              .description(h.p.class(`${helpTextClasses({ size: 'sm' })} ${inputClasses.helpText}`))
+              .description(h.p.class(`${helpTextClasses({ size: 'md' })} ${inputClasses.helpText}`))
               .children(options.help),
-        field.error(h.p.class(errorTextClasses({ size: 'sm' })))?.children(options.error ?? '')
+        field.error(h.p.class(errorTextClasses({ size: 'md' })))?.children(options.error ?? '')
       ),
   })
 }

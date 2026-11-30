@@ -41,18 +41,20 @@ export const ButtonDemo = <M>(h: Html.H<M>) =>
       row(
         h,
         'Variants',
-        variants.map((variant) => ({ variant }))
+        variants.map((variant) => ({ variant, size: 'sm' }) as const)
       ),
       row(
         h,
         'Intents',
-        intents.map((intent) => ({ intent }))
+        intents.map((intent) => ({ intent, size: 'sm' }) as const)
       ),
       row(
         h,
         'Sizes',
         sizes.map((size) => ({ size, variant: 'outlined' }) as const)
       ),
-      h.div.class('demo-row').children(Button(h, { disabled: true }).children('Disabled')),
+      h.div
+        .class('demo-row')
+        .children(Button(h, { disabled: true, size: 'sm' }).children('Disabled')),
     ],
   })

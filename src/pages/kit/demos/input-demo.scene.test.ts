@@ -14,7 +14,7 @@ describe('InputDemo scene', () => {
       s.expect(field('Name'))
         .toHaveAttribute('class', /\binfonomic-input\b/)
         .expect(field('Name'))
-        .toHaveAttribute('class', /\binfonomic-input-sm\b/)
+        .toHaveAttribute('class', /\binfonomic-input-md\b/)
         .type(field('Name'), 'Ada')
         .expect(field('Name'))
         .toHaveValue('Ada')

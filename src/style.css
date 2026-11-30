@@ -352,7 +352,7 @@
 
   /* Kit page: lighter card headings and a smaller description. */
   .kit-page .infonomic-card-title {
-    font-size: 1rem;
+    font-size: 1.125rem;
     font-weight: 500;
     letter-spacing: -0.005em;
   }
