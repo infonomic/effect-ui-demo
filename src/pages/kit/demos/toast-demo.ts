@@ -103,7 +103,13 @@ export const ToastDemo = Html.component({
                         toastProvider
                           .content({ element: h.div.class(toastClasses.content), toast })
                           .children(
+                            // The title shares the header row with the close
+                            // button. The React Toast shows the time there; with
+                            // no time, a row of its own would push the title down.
                             h.div.class(toastClasses.header).children(
+                              toastProvider
+                                .title({ element: h.div.class(toastClasses.title), toast })
+                                .children(IntentIcon(h, intent), toast.title ?? ''),
                               toastProvider
                                 .close({
                                   element: h.button.class(
@@ -114,9 +120,6 @@ export const ToastDemo = Html.component({
                                 .attr('aria-label', 'Close')
                                 .children(CloseIcon(h))
                             ),
-                            toastProvider
-                              .title({ element: h.div.class(toastClasses.title), toast })
-                              .children(IntentIcon(h, intent), toast.title ?? ''),
                             toastProvider
                               .description({
                                 element: h.div.class(toastClasses.description),
