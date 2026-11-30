@@ -5,8 +5,13 @@ import { Router } from '@effect/ui'
 import { BrowserHost, BrowserRouter } from '@effect/ui/html'
 
 import { AppRoute } from './routes.ts'
+import { ColorTheme } from './services/color-theme.ts'
 import { Site } from './site.ts'
 
 const Main = BrowserHost.mount(Site, Router.props(AppRoute), document.getElementById('app')!)
 
-Main.pipe(Layer.provide(BrowserRouter.layer({ routes: AppRoute })), Layer.launch, Effect.runFork)
+Main.pipe(
+  Layer.provide([BrowserRouter.layer({ routes: AppRoute }), ColorTheme.browser]),
+  Layer.launch,
+  Effect.runFork
+)

@@ -32,6 +32,7 @@ TypeScript 7, Effect 4.
 | `src/pages/home-page.ts` | The page at `/`: hero and About. |
 | `src/pages/kit/kit-page.ts` | The page at `/kit`: a grid of demo panels (`demo-panel.ts`, a uikit Card), packed as masonry by the `lay-out-masonry.ts` mount. |
 | `src/pages/kit/demos/` | One demo per file: a stateful component, or a view function for static markup. |
+| `src/services/` | Platform services with their browser Layers: `color-theme.ts` (`ColorTheme`: the `.dark` class, the saved choice, the OS setting). |
 | `src/components/` | Shared stateless view functions (`app-bar.ts` exports `AppBar`, and so on) and the nav's `links.ts`. |
 | `src/components/ui/` | Adapters: an `@effect/ui-kit` component drawn with `@infonomic/uikit` classes (`button.ts`, `modal.ts`), and the uikit's status and close icons (`intent-icon.ts`). |
 | `src/assets/` | Static assets bundled by Vite, such as the Effect logo used for the app bar branding. |
@@ -101,8 +102,12 @@ Verification is lint, typecheck, tests, build, and serving the build (the
   `overrides`. An unlayered rule outranks all of the kit's CSS.
 - **Use the kit's tokens** (`--background`, `--foreground`, `--muted`,
   `--border-color`, `--primary`, ...), which switch with the theme.
-- **Dark mode is a `.dark` class on `<html>`**, set by the script in
-  `index.html` from the OS setting.
+- **Dark mode is a `.dark` class on `<html>`.** The script in `index.html`
+  sets it before first paint, from the saved choice (`localStorage` key
+  `theme`) or else the OS setting. After that the `ColorTheme` service owns
+  it: the app bar toggle runs `ChooseTheme`, and `Site` mirrors the theme
+  through the `theme` subscription. Keep the head script and the service
+  reading the same key.
 - **A demo's own CSS** goes in `src/pages/kit/demos/<name>-demo.css`, imported
   by the demo and wrapped in a named layer.
 

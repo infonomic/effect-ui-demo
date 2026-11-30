@@ -8,13 +8,18 @@
       @layer base, infonomic-base, theme, infonomic-theme, infonomic-functional, infonomic-typography, components, infonomic-components, overrides, infonomic-utilities, utilities;
     </style>
     <script>
-      // The kit switches themes with a .dark class on <html>. Follow the OS
-      // setting, before first paint and whenever it changes.
+      // The kit switches themes with a .dark class on <html>. Set it before
+      // first paint: the reader's saved choice, or else the OS setting. After
+      // that, the ColorTheme service (src/services/color-theme.ts) owns it.
       {
-        const query = matchMedia('(prefers-color-scheme: dark)')
-        const apply = () => document.documentElement.classList.toggle('dark', query.matches)
-        apply()
-        query.addEventListener('change', apply)
+        let stored = null
+        try {
+          stored = localStorage.getItem('theme')
+        } catch {}
+        const dark =
+          stored === 'dark' ||
+          (stored !== 'light' && matchMedia('(prefers-color-scheme: dark)').matches)
+        document.documentElement.classList.toggle('dark', dark)
       }
     </script>
     <title>Effect UI example</title>

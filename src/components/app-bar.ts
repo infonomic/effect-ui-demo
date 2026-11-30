@@ -2,8 +2,17 @@ import type { Html } from '@effect/ui/html'
 import { NavigationLinks } from '@effect/ui-kit'
 
 import { type NavId, navLinks } from './links.ts'
+import { Button } from './ui/button.ts'
+import { MoonIcon, SunIcon } from './ui/theme-icon.ts'
+import type { Theme } from '../services/color-theme.ts'
 
-export const AppBar = <M>(h: Html.H<M>, current: NavId | null) =>
+export interface AppBarOptions<M> {
+  readonly current: NavId | null
+  readonly theme: Theme
+  readonly onToggleTheme: M
+}
+
+export const AppBar = <M>(h: Html.H<M>, { current, theme, onToggleTheme }: AppBarOptions<M>) =>
   h.header.class('app-bar').children(
     // Branding: the Effect logo, drawn by CSS as a mask so it takes the text
     // colour in both themes. The link is named for screen readers.
@@ -12,22 +21,35 @@ export const AppBar = <M>(h: Html.H<M>, current: NavId | null) =>
       .attr('href', '/')
       .attr('aria-label', 'Effect UI home')
       .children(h.span.class('brand-logo').attr('aria-hidden', 'true')),
-    NavigationLinks(h, {
-      key: 'main',
-      view: (navigationLinks) =>
-        navigationLinks.root(h.nav.attr('aria-label', 'Main')).children(
-          navigationLinks.list(h.ul.class('nav-list')).children(
-            navLinks.map((link) =>
-              navigationLinks.item(h.li.key(link.id)).children(
-                navigationLinks
-                  .link({
-                    element: h.a.class('nav-link').attr('href', link.href),
-                    active: link.id === current,
-                  })
-                  .children(link.label)
+    h.div.class('app-bar-end').children(
+      NavigationLinks(h, {
+        key: 'main',
+        view: (navigationLinks) =>
+          navigationLinks.root(h.nav.attr('aria-label', 'Main')).children(
+            navigationLinks.list(h.ul.class('nav-list')).children(
+              navLinks.map((link) =>
+                navigationLinks.item(h.li.key(link.id)).children(
+                  navigationLinks
+                    .link({
+                      element: h.a.class('nav-link').attr('href', link.href),
+                      active: link.id === current,
+                    })
+                    .children(link.label)
+                )
               )
             )
-          )
-        ),
-    })
+          ),
+      }),
+      // The icon shows the theme a press switches to; the name says it too.
+      Button(h, {
+        variant: 'text',
+        intent: 'noeffect',
+        size: 'sm',
+        shape: 'square',
+        onPress: onToggleTheme,
+      })
+        .class('theme-toggle')
+        .attr('aria-label', theme === 'dark' ? 'Switch to light theme' : 'Switch to dark theme')
+        .children(theme === 'dark' ? SunIcon(h) : MoonIcon(h))
+    )
   )

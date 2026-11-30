@@ -27,7 +27,7 @@ describe('Site scene', () => {
   it.effect('marks the current page, and About for /#about', () =>
     Effect.gen(function* () {
       const s = yield* HtmlScene.make(Site, { route: AppRoute.Home() })
-      const [key] = s.subscriptions
+      const key = s.subscriptions.find((name) => name !== 'theme')
       s.expect(navLink('Home'))
         .toHaveAttribute('aria-current', 'page')
         .subscription(key!, SiteMessage.ChangedRoute({ route: AppRoute.Home(), hash: '#about' }))
@@ -38,6 +38,17 @@ describe('Site scene', () => {
         .subscription(key!, SiteMessage.ChangedRoute({ route: AppRoute.Kit(), hash: '' }))
         .expect(navLink('Kit'))
         .toHaveAttribute('aria-current', 'page')
+    })
+  )
+
+  it.effect('names the theme toggle for the theme it switches to', () =>
+    Effect.gen(function* () {
+      const s = yield* HtmlScene.make(Site, { route: AppRoute.Home() })
+      s.expect(HtmlLocator.role('button', { name: 'Switch to dark theme' }))
+        .toHaveAttribute('class', /\binfonomic-button\b/)
+        .subscription('theme', SiteMessage.ChangedTheme({ theme: 'dark' }))
+        .expect(HtmlLocator.role('button', { name: 'Switch to light theme' }))
+        .toHaveAttribute('aria-label', 'Switch to light theme')
     })
   )
 

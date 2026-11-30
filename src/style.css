@@ -57,6 +57,17 @@
     padding: 0;
   }
 
+  .app-bar-end {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+  }
+
+  .theme-icon {
+    width: 1.125rem;
+    height: 1.125rem;
+  }
+
   .nav-link {
     color: var(--muted);
     padding: 0.25rem 0;
