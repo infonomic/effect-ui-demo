@@ -78,6 +78,10 @@ The site is static. Any host that serves `dist/` works, as long as unknown
 paths fall back to `index.html` so that `/kit` loads directly. `vercel.json`
 sets that up for Vercel.
 
+With the Vercel CLI there is nothing to install: `pnpm deploy:preview` uploads
+the working folder and returns a preview URL, and `pnpm deploy:prod` publishes
+it to the production domain. The first run logs you in and links the project.
+
 The link preview tags need an absolute URL. On Vercel the build uses the
 project's production domain; elsewhere, set `SITE_URL` when building:
 

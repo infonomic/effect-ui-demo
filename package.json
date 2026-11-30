@@ -1,5 +1,5 @@
 {
-  "name": "hello-effect",
+  "name": "an-effect-ui-demo",
   "version": "1.0.0",
   "description": "An example website built with Effect and Effect UI, styled with @infonomic/uikit",
   "scripts": {
@@ -11,7 +11,9 @@
     "lint": "biome check --write --diagnostic-level=error",
     "lint:check": "biome check --diagnostic-level=error",
     "test": "vitest run",
-    "test:watch": "vitest"
+    "test:watch": "vitest",
+    "deploy:preview": "pnpm dlx vercel",
+    "deploy:prod": "pnpm dlx vercel --prod"
   },
   "keywords": [],
   "author": "Infonomic (https://infonomic.io)",

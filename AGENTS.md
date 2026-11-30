@@ -59,6 +59,7 @@ pnpm preview        # serves dist/ on http://localhost:4173
 pnpm dev            pnpm build          pnpm preview        pnpm clean
 pnpm typecheck      pnpm lint           pnpm lint:check
 pnpm test           pnpm test:watch
+pnpm deploy:preview pnpm deploy:prod
 ```
 
 `pnpm lint` runs Biome with `--write` (safe fixes only, never `--unsafe`), so it
@@ -66,6 +67,12 @@ pnpm test           pnpm test:watch
 over `src/**/*.test.ts` in Node, with no browser and no config file.
 Verification is lint, typecheck, tests, build, and serving the build (the
 `verify` skill).
+
+The deploy scripts run the Vercel CLI through `pnpm dlx`, so nothing is
+installed. They upload the working folder as it is on disk, committed or not:
+`deploy:preview` to a preview URL, `deploy:prod` to the live site. The name is
+`deploy:prod` because `pnpm deploy` is pnpm's own command and never runs a
+script. Only deploy when asked to.
 
 ## Conventions
 
