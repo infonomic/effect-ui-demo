@@ -11,7 +11,7 @@ export class ClipboardError extends Data.TaggedError('ClipboardError')<{
 export class Clipboard extends Context.Service<
   Clipboard,
   { readonly writeText: (text: string) => Effect.Effect<void, ClipboardError> }
->()('hello-effect/Clipboard') {
+>()('effect-ui-demo/Clipboard') {
   static readonly browser = Layer.succeed(Clipboard, {
     writeText: (text) =>
       Effect.tryPromise({

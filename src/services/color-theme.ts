@@ -23,7 +23,7 @@ export class ColorTheme extends Context.Service<
     /** Applies a theme and remembers it. */
     readonly choose: (theme: Theme) => Effect.Effect<void>
   }
->()('hello-effect/ColorTheme') {
+>()('effect-ui-demo/ColorTheme') {
   static readonly browser = Layer.effect(
     ColorTheme,
     Effect.gen(function* () {
