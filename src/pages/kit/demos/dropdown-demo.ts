@@ -3,22 +3,21 @@ import './dropdown-demo.css'
 import { Schema } from 'effect'
 import { UiSchema } from '@effect/ui'
 import { Html } from '@effect/ui/html'
-import { Menu } from '@effect/ui-kit'
 
-import { buttonClasses } from '@infonomic/uikit/classes/button'
-import { dropdownClasses } from '@infonomic/uikit/classes/dropdown'
-
+import { Dropdown } from '../../../components/ui/dropdown.ts'
 import { DemoPanel } from '../demo-panel.ts'
 
-const fileItems = [
-  { value: 'new', label: 'New file' },
-  { value: 'duplicate', label: 'Duplicate' },
-  { value: 'rename', label: 'Rename', disabled: true },
+const groups = [
+  [
+    { value: 'new', label: 'New file' },
+    { value: 'duplicate', label: 'Duplicate' },
+    { value: 'rename', label: 'Rename', disabled: true },
+  ],
+  [{ value: 'delete', label: 'Delete' }],
 ] as const
-const dangerItems = [{ value: 'delete', label: 'Delete' }] as const
-const items = [...fileItems, ...dangerItems]
 
-const labelOf = (value: string) => items.find((item) => item.value === value)?.label ?? value
+const labelOf = (value: string) =>
+  groups.flat().find((item) => item.value === value)?.label ?? value
 
 export const DropdownDemoModel = Schema.Struct({
   open: Schema.Boolean,
@@ -51,41 +50,13 @@ export const DropdownDemo = Html.component({
       description:
         'The Effect kit Menu with uikit dropdown classes. Arrow keys, typeahead and a disabled item.',
       children: [
-        Menu(h, {
-          props: { open: model.open, items, sideOffset: 6, align: 'start' },
-          onEmit: {
-            RequestedOpen: () => DropdownDemoMessage.RequestedOpenDropdown(),
-            RequestedClose: () => DropdownDemoMessage.RequestedCloseDropdown(),
-            Picked: ({ value }) => DropdownDemoMessage.PickedDropdownItem({ value }),
-            Highlighted: () => undefined,
-            RequestedQuery: () => undefined,
-            Settled: () => undefined,
-          },
-          view: (fileMenu) =>
-            h.div.children(
-              fileMenu
-                .trigger({
-                  element: h.button.class(
-                    `${buttonClasses({ variant: 'outlined' })} ${dropdownClasses.trigger}`
-                  ),
-                })
-                .children('File actions'),
-              fileMenu.positioner(h.div.class('dropdown-positioner')).children(
-                fileMenu.popup(h.div.class(dropdownClasses.content)).children(
-                  fileItems.map((item) =>
-                    fileMenu
-                      .item({ element: h.div.class(dropdownClasses.item), value: item.value })
-                      .children(item.label)
-                  ),
-                  fileMenu.separator(h.div.class(dropdownClasses.separator)),
-                  dangerItems.map((item) =>
-                    fileMenu
-                      .item({ element: h.div.class(dropdownClasses.item), value: item.value })
-                      .children(item.label)
-                  )
-                )
-              )
-            ),
+        Dropdown(h, {
+          open: model.open,
+          triggerLabel: 'File actions',
+          groups,
+          onRequestOpen: () => DropdownDemoMessage.RequestedOpenDropdown(),
+          onRequestClose: () => DropdownDemoMessage.RequestedCloseDropdown(),
+          onPick: (value) => DropdownDemoMessage.PickedDropdownItem({ value }),
         }),
         h.p
           .class('dropdown-picked')

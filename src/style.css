@@ -1049,12 +1049,4 @@
     padding: 0;
     justify-content: center;
   }
-
-  /* B, I and U: one width, whatever the glyph. */
-  .tool-button {
-    width: 2rem;
-    height: 2rem;
-    padding: 0;
-    justify-content: center;
-  }
 }
