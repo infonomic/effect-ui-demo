@@ -49,6 +49,7 @@ export const CheckboxDemo = Html.component({
         }),
         Checkbox(h, { key: 'locked', label: 'Disabled', checked: true, disabled: true }),
         CheckboxGroup(h, {
+          id: 'toppings',
           label: 'Toppings',
           value: model.toppings,
           items: toppings,

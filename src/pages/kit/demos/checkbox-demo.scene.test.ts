@@ -34,6 +34,7 @@ describe('CheckboxDemo scene', () => {
         .toHaveAttribute('data-indeterminate', '')
         .childEmit(
           CheckboxGroup,
+          'toppings',
           CheckboxGroupEvents.Updated({ value: ['cheese', 'olives', 'basil'] })
         )
         .expect(checkbox('All toppings'))

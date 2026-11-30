@@ -4,7 +4,10 @@ import { ScrollArea as KitScrollArea } from '@effect/ui-kit'
 
 import { scrollAreaClasses } from '@infonomic/uikit/classes/scroll-area'
 
+import { defined } from './defined.ts'
+
 export interface ScrollAreaOptions<M, C extends View.Children<M>> {
+  readonly key?: string
   /** Names the scrolling region for assistive technology. */
   readonly label: string
   /** Another class on the root. The uikit root takes its size from the host: set a height here. */
@@ -22,6 +25,7 @@ export const ScrollArea = <M, C extends View.Children<M>>(
   options: ScrollAreaOptions<M, C>
 ) =>
   KitScrollArea(h, {
+    ...defined({ key: options.key }),
     view: (scrollArea) =>
       scrollArea
         .root(

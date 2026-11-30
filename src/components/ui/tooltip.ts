@@ -70,7 +70,10 @@ export const Tooltip = <Msg>(h: Html.H<Msg>, options: TooltipOptions<Msg>) =>
       h.span.children(
         tooltip
           .trigger(
-            h.button.class(options.trigger.className).attr('aria-label', options.trigger.label)
+            h.button
+              .attr('type', 'button')
+              .class(options.trigger.className)
+              .attr('aria-label', options.trigger.label)
           )
           .children(options.trigger.content),
         tooltip.positioner(h.div.class('tooltip-positioner')).children(
@@ -91,6 +94,7 @@ export const Tooltip = <Msg>(h: Html.H<Msg>, options: TooltipOptions<Msg>) =>
   })
 
 export interface TooltipProviderOptions<Msg, C extends View.Children<Msg>> {
+  readonly key?: string
   /**
    * How long after one tooltip closes the next still opens without its
    * delay, in milliseconds. The kit's default when left out.
@@ -105,6 +109,7 @@ export const TooltipProvider = <Msg, C extends View.Children<Msg>>(
   options: TooltipProviderOptions<Msg, C>
 ) =>
   KitTooltipProvider(h, {
+    ...defined({ key: options.key }),
     props: defined({ timeout: options.timeout }),
     view: () => h.div.children(options.children),
   })

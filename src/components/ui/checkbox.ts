@@ -71,7 +71,11 @@ export interface CheckboxGroupItem {
 }
 
 export interface CheckboxGroupOptions<Msg> {
-  readonly key?: string
+  /**
+   * Unique on the page: it keys the group, and prefixes the ids and keys of
+   * its boxes, so two groups never share a box id or a label target.
+   */
+  readonly id: string
   /** Names the group for assistive technology. */
   readonly label: string
   /** The ticked values. The caller owns them. */
@@ -87,11 +91,13 @@ export interface CheckboxGroupOptions<Msg> {
 /**
  * An @effect/ui-kit CheckboxGroup drawn with the uikit checkbox-group classes,
  * with an optional parent box, which the kit marks mixed while only some
- * items are ticked. Box keys are the item values, and `all` for the parent.
+ * items are ticked. The boxes report to the group's caller, so their keys
+ * share the caller's other children's: each starts with the group's `id`, as
+ * `<id>-parent` and `<id>-item-<value>`, and serves as its id too.
  */
 export const CheckboxGroup = <Msg>(h: Html.H<Msg>, options: CheckboxGroupOptions<Msg>) =>
   KitCheckboxGroup(h, {
-    ...defined({ key: options.key }),
+    key: options.id,
     props: {
       value: options.value,
       allValues: options.items.map(({ value }) => value),
@@ -104,10 +110,16 @@ export const CheckboxGroup = <Msg>(h: Html.H<Msg>, options: CheckboxGroupOptions
         .children(
           options.allLabel === undefined
             ? null
-            : Checkbox(h, { key: 'all', label: options.allLabel, parent: true }),
+            : Checkbox(h, {
+                key: `${options.id}-parent`,
+                id: `${options.id}-parent`,
+                label: options.allLabel,
+                parent: true,
+              }),
           options.items.map((item) =>
             Checkbox(h, {
-              key: item.value,
+              key: `${options.id}-item-${item.value}`,
+              id: `${options.id}-item-${item.value}`,
               label: item.label,
               value: item.value,
               ...defined({ disabled: item.disabled }),

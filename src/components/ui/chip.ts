@@ -39,6 +39,8 @@ export const Chip = <Msg>(h: Html.H<Msg>, options: ChipOptions<Msg>) =>
     props: { pressed: options.selected },
     onToggle: ({ pressed }) => options.onToggle(pressed),
   })
+    // The kit Toggle sets no type, and a plain button in a form submits it.
+    .attr('type', 'button')
     .class(
       chipClasses.root({
         intent: options.intent,
