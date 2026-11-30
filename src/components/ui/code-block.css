@@ -131,10 +131,11 @@
   }
 
   /* The copy button: top right, shown on hover or focus, as in Byline. */
+  /* Clear of the code's vertical scrollbar (about 11px) on the right. */
   .code-copy {
     position: absolute;
     top: 0.5rem;
-    right: 0.5rem;
+    right: 1.25rem;
     z-index: 1;
     opacity: 0;
     transition: opacity 150ms ease;
@@ -144,9 +145,16 @@
   .code-block:focus-within .code-copy {
     opacity: 1;
   }
+}
 
-  .code-copy-icon {
-    width: 1rem;
-    height: 1rem;
+/*
+ * Restyles of uikit parts go in `overrides`: the kit's own component rules sit
+ * in `infonomic-components`, which outranks the host's `components` layer.
+ * The uikit sizes a copy button's icon at 90% of the button; make it smaller.
+ */
+@layer overrides {
+  .infonomic-copy-button .code-copy-icon {
+    width: 1.25rem;
+    height: 1.25rem;
   }
 }
