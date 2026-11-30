@@ -22,11 +22,3 @@
     font-size: var(--font-size-sm);
   }
 }
-
-@layer overrides {
-  /* uikit 7.0 has no disabled style for a dropdown item. */
-  .infonomic-dropdown-item[data-disabled] {
-    opacity: 0.5;
-    pointer-events: none;
-  }
-}

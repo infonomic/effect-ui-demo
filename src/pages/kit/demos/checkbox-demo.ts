@@ -1,5 +1,3 @@
-import './checkbox-demo.css'
-
 import { Schema } from 'effect'
 import { UiSchema } from '@effect/ui'
 import { Html } from '@effect/ui/html'
@@ -68,7 +66,7 @@ const CheckboxRow = (h: Html.H<CheckboxDemoMessage>, options: CheckboxRowOptions
             .children(
               checkbox
                 .indicator(h.span.class(checkboxClasses.indicator))
-                .children(CheckIcon(h, checkboxClasses.icon, checkbox.indeterminate))
+                .children(CheckIcon(h, checkboxClasses.icon))
             ),
       }),
       h.label.class(checkboxClasses.label).attr('for', id).children(options.label)
