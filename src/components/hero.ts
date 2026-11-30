@@ -27,8 +27,9 @@ export const Hero = <M>(h: Html.H<M>, options: HeroOptions<M>) =>
         h.p
           .class('lede')
           .children(
-            'Every press is a message. Update works out the next Model, the view follows, and side effects run as Commands. Press Get started to see it in action.'
+            'Every press is a message. Update works out the next Model, the view follows, and side effects run as Commands.'
           ),
+        h.p.class('lede-hint').children('Press Get started to see it in action.'),
         h.div.class('ctas').children(
           // Primary CTA: an action on this page, so it is a Button.
           Button(h, { size: 'lg', onPress: options.onToggleInstall })

@@ -220,7 +220,7 @@
   }
 
   .hero h1 {
-    font-size: clamp(2.5rem, 6vw, 4rem);
+    font-size: clamp(2.5rem, 5.5vw, 3.5rem);
     font-weight: 650;
     letter-spacing: -0.04em;
     line-height: 1;
@@ -236,6 +236,13 @@
     max-width: 50ch;
     margin: 0;
     text-wrap: pretty;
+  }
+
+  /* The invitation under the lede: its own line, quieter and a little smaller. */
+  .lede-hint {
+    margin: 0.5rem 0 0;
+    font-size: 0.9375rem;
+    color: color-mix(in srgb, var(--muted) 75%, transparent);
   }
 
   .ctas {
@@ -261,7 +268,7 @@
     gap: 0.75rem;
     padding: 0.5rem 0.5rem 0.5rem 1rem;
     border: 1px solid var(--border-color);
-    border-radius: var(--border-radius-md);
+    border-radius: var(--border-radius-sm);
     background: var(--background);
     max-width: 100%;
     text-align: left;
@@ -974,8 +981,50 @@
     margin-bottom: 1.5rem;
   }
 
+  .made-by {
+    margin: 0.75rem 0 0;
+    color: var(--foreground);
+  }
+
   .fine-print {
+    margin: 0.375rem 0 0;
+    max-width: 68ch;
     font-size: 0.875rem;
+  }
+
+  /*
+   * From 48rem the note moves to the right of the links and the credit,
+   * right aligned; below that it sits under them, left aligned.
+   */
+  @media (min-width: 48rem) {
+    .site-footer {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 26rem);
+      column-gap: 3rem;
+    }
+
+    .site-footer > * {
+      grid-column: 1;
+    }
+
+    .site-footer > [role="separator"] {
+      grid-column: 1 / -1;
+    }
+
+    .site-footer > .fine-print {
+      grid-column: 2;
+      grid-row: 2 / span 2;
+      margin: 0;
+      padding-top: 0.375rem;
+      text-align: right;
+      text-wrap: balance;
+    }
+  }
+
+  :is(.made-by, .fine-print) a {
+    color: inherit;
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
   }
 }
 
@@ -990,6 +1039,20 @@
    */
   .infonomic-tabs-content[data-ending-style] {
     display: none;
+  }
+
+  /*
+   * The Code panel's tabs are file names, which the uikit keeps on one line
+   * each. Three of them are wider than a phone, so let the list wrap: each
+   * tab keeps its own width and the row's spare space is shared out.
+   */
+  .code-tabs .infonomic-tabs-list {
+    flex-wrap: wrap;
+  }
+
+  .code-tabs .infonomic-tabs-trigger {
+    flex: 1 1 auto;
+    width: auto;
   }
 
   /*
