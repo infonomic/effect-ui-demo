@@ -9,12 +9,6 @@ import { loaderSpinnerClasses, loaderSpinnerVariables } from '@infonomic/uikit/c
 
 import { DemoPanel } from '../demo-panel.ts'
 
-/** Inline style text from a loader's `<name>Variables` result. */
-const styleOf = (variables: Record<string, string>) =>
-  Object.entries(variables)
-    .map(([name, value]) => `${name}:${value}`)
-    .join(';')
-
 const times = (count: number) => Array.from({ length: count }, (_, index) => index)
 
 const Loader = <M>(h: Html.H<M>, label: string) =>
@@ -31,17 +25,17 @@ export const LoadersDemo = <M>(h: Html.H<M>) =>
       h.div.class('demo-row demo-loaders').children(
         Loader(h, 'Loading (ring)')
           .class(loaderRingClasses.root)
-          .attr('style', styleOf(loaderRingVariables({ size: 32, color: 'var(--primary)' })))
+          .style(loaderRingVariables({ size: 32, color: 'var(--primary)' }))
           .children(times(4).map((index) => h.div.key(String(index)).class(loaderRingClasses.arc))),
         Loader(h, 'Loading (ellipsis)')
           .class(loaderEllipsisClasses.root)
-          .attr('style', styleOf(loaderEllipsisVariables({ size: 40, color: 'var(--foreground)' })))
+          .style(loaderEllipsisVariables({ size: 40, color: 'var(--foreground)' }))
           .children(
             times(4).map((index) => h.div.key(String(index)).class(loaderEllipsisClasses.dot))
           ),
         Loader(h, 'Loading (spinner)')
           .class(loaderSpinnerClasses.root)
-          .attr('style', styleOf(loaderSpinnerVariables({ size: 28, color: 'var(--muted)' })))
+          .style(loaderSpinnerVariables({ size: 28, color: 'var(--muted)' }))
           .children(
             times(12).map((index) =>
               h.div

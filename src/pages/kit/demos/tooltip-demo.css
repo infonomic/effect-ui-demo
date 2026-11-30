@@ -11,9 +11,4 @@
     background: none;
     overflow: visible;
   }
-
-  /* The Effect kit places the arrow with position: absolute and a left or top. */
-  .tooltip-positioner .infonomic-tooltip-arrow {
-    position: absolute;
-  }
 }
