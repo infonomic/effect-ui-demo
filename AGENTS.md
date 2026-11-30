@@ -8,8 +8,9 @@ repository rules here; keep only Claude-specific details in `CLAUDE.md`.
 
 A small example website built with [Effect](https://effect.website) and
 [Effect UI](https://ui.effect.website) (`@effect/ui`, `@effect/ui-kit`): an app
-bar, a hero with two calls to action, an About section, a showcase of kit
-components, and a footer. The headless `@effect/ui-kit` components are styled
+bar, a home page (hero with two calls to action, an About section), a `/kit`
+page of component demos in panels, and a footer. The Effect UI Router serves
+both pages. The headless `@effect/ui-kit` components are styled
 by [`@infonomic/uikit`](https://www.npmjs.com/package/@infonomic/uikit)'s
 framework-neutral CSS and class helpers; no React is bundled. Vite
 serves it in development and bundles it for production; `tsc` only type
@@ -25,12 +26,15 @@ TypeScript 7, Effect 4.
 
 | Path | What it is |
 |---|---|
-| `src/main.ts` | Browser entry: mounts `Site` and provides platform Layers. |
-| `src/site.ts` | Root component: Model, messages, update, the hash subscription, and the page layout. |
-| `src/site.story.test.ts`, `src/site.scene.test.ts` | Vitest tests of `Site`: a Story (update logic) and a Scene (what the view shows). |
-| `src/components/` | Stateless view functions (`app-bar.ts` exports `AppBar`, and so on), the shared `links.ts`, and `kit-showcase.ts`, a stateful component with its own tests. |
-| `src/components/ui/` | Adapters: an `@effect/ui-kit` component drawn with `@infonomic/uikit` classes (`button.ts`, `modal.ts`). |
-| `src/services/` | Platform services (`location-hash.ts` exports `LocationHash`) with their browser Layers. |
+| `src/main.ts` | Browser entry: mounts `Site` with the route and provides `BrowserRouter.layer`. |
+| `src/routes.ts` | `AppRoute`: `/`, `/kit` and the `/*` catch-all. Build URLs with `AppRoute.print`. |
+| `src/site.ts` | Root component: holds the route and `#hash` (for the nav highlight), and picks the page. |
+| `src/pages/home-page.ts` | The page at `/`: hero and About. |
+| `src/pages/kit/kit-page.ts` | The page at `/kit`: a grid of demo panels (`demo-panel.ts`, a uikit Card), packed as masonry by the `lay-out-masonry.ts` mount. |
+| `src/pages/kit/demos/` | One demo per file: a stateful component, or a view function for static markup. |
+| `src/components/` | Shared stateless view functions (`app-bar.ts` exports `AppBar`, and so on) and the nav's `links.ts`. |
+| `src/components/ui/` | Adapters: an `@effect/ui-kit` component drawn with `@infonomic/uikit` classes (`button.ts`, `modal.ts`), and the uikit's status and close icons (`intent-icon.ts`). |
+| `src/assets/` | Static assets bundled by Vite, such as the Effect logo used for the app bar branding. |
 | `src/index.ts` | The original hello-world Effect program; not part of the site. |
 | `src/style.css` | Imports the uikit's global CSS, then the site styles in `@layer components`. |
 | `index.html` | Vite's entry page: the uikit layer order, the `.dark` theme script, and `/src/main.ts`. |
@@ -99,6 +103,8 @@ Verification is lint, typecheck, tests, build, and serving the build (the
   `--border-color`, `--primary`, ...), which switch with the theme.
 - **Dark mode is a `.dark` class on `<html>`**, set by the script in
   `index.html` from the OS setting.
+- **A demo's own CSS** goes in `src/pages/kit/demos/<name>-demo.css`, imported
+  by the demo and wrapped in a named layer.
 
 ## Things That Bite
 
@@ -118,8 +124,12 @@ Verification is lint, typecheck, tests, build, and serving the build (the
   `classes/*` entries import `.css`, which Node can't load.
 - **`npx` is blocked here** by `devEngines` (pnpm only). Use `pnpm exec`.
 - **Subscriptions read services, never globals.** The Effect UI guide requires
-  a subscription's source to be a service or the clock, so it can be tested;
-  see `src/services/location-hash.ts`.
+  a subscription's source to be a service or the clock, so it can be tested.
+- **The nav highlight comes from the Router, not `hashchange`.** The Router
+  intercepts `/#about` links and writes the hash with `pushState`, which fires
+  no `hashchange`; `Router.subscription` passes the location's `hash` instead.
+- **A Scene of a parent doesn't draw its child components' views.** Test a
+  page or demo with its own Scene, not through `Site`.
 
 ## Where to Look
 

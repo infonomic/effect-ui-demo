@@ -1,0 +1,36 @@
+@layer components {
+  /*
+   * The Effect kit's menu positioner is a manual popover, which the browser
+   * gives a border, padding, a background and overflow: auto. The uikit has no
+   * positioner part (Base UI's is a plain portalled div), so reset it here.
+   */
+  .dropdown-positioner {
+    margin: 0;
+    border: 0;
+    padding: 0;
+    background: none;
+    overflow: visible;
+  }
+
+  .dropdown-positioner .infonomic-dropdown-content {
+    min-width: max(10rem, var(--anchor-width));
+  }
+
+  .dropdown-positioner .infonomic-dropdown-item {
+    padding-inline: 0.5rem;
+  }
+
+  .dropdown-picked {
+    margin: 0;
+    color: var(--muted);
+    font-size: var(--font-size-sm);
+  }
+}
+
+@layer overrides {
+  /* uikit 7.0 has no disabled style for a dropdown item. */
+  .infonomic-dropdown-item[data-disabled] {
+    opacity: 0.5;
+    pointer-events: none;
+  }
+}

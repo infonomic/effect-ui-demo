@@ -1,11 +1,15 @@
 import type { Html } from '@effect/ui/html'
 
-import { SiteMessage } from '../site.ts'
 import { Button, ButtonLink } from './ui/button.ts'
 
 const INSTALL = 'pnpm add effect @effect/ui@https://pkg.pr.new/Effect-TS/ui/@effect/ui@main'
 
-export const Hero = (h: Html.H<SiteMessage>, installOpen: boolean) =>
+export interface HeroOptions<M> {
+  readonly installOpen: boolean
+  readonly onToggleInstall: M
+}
+
+export const Hero = <M>(h: Html.H<M>, { installOpen, onToggleInstall }: HeroOptions<M>) =>
   h.section
     .class('hero')
     .attr('id', 'home')
@@ -18,7 +22,7 @@ export const Hero = (h: Html.H<SiteMessage>, installOpen: boolean) =>
         ),
       h.div.class('ctas').children(
         // Primary CTA: an action on this page, so it is a Button.
-        Button(h, { size: 'lg', onPress: SiteMessage.ToggledInstall() })
+        Button(h, { size: 'lg', onPress: onToggleInstall })
           .attr('aria-expanded', String(installOpen))
           .attr('aria-controls', 'install')
           .children(installOpen ? 'Hide install command' : 'Get started'),

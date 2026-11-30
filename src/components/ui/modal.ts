@@ -14,9 +14,14 @@ export interface ModalOptions<Msg> {
 
 /**
  * An @effect/ui-kit Dialog drawn with @infonomic/uikit's Modal anatomy:
- * backdrop, wrapper (the element with the dialog role, as in the React Modal),
- * container, header, content and actions. The caller owns `open`; the dialog
- * asks to close on Escape, an outside press or its close button.
+ * backdrop, wrapper, container, header, content and actions. The caller owns
+ * `open`; the dialog asks to close on Escape, an outside press or its close
+ * button.
+ *
+ * The wrapper is the kit's `viewport` (it centres the box) and the container
+ * is the `popup` (the element with the dialog role). The uikit contract puts
+ * the dialog role on the full-viewport wrapper, as Base UI's Popup, but then a
+ * press beside the box lands inside the dialog and never counts as outside.
  */
 export const Modal = <Msg>(h: Html.H<Msg>, options: ModalOptions<Msg>) =>
   Dialog(h, {
@@ -33,10 +38,10 @@ export const Modal = <Msg>(h: Html.H<Msg>, options: ModalOptions<Msg>) =>
           ?.children(
             dialog.backdrop(h.div.class(modalClasses.backdrop)),
             dialog
-              .popup(h.div.class(modalClasses.wrapper))
+              .viewport(h.div.class(modalClasses.wrapper))
               .children(
-                h.div
-                  .class(modalClasses.container)
+                dialog
+                  .popup(h.div.class(modalClasses.container))
                   .children(
                     h.div
                       .class(`${modalClasses.header} prose`)

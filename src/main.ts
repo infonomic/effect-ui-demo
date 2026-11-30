@@ -1,11 +1,12 @@
 import './style.css'
 
 import { Effect, Layer } from 'effect'
-import { BrowserHost } from '@effect/ui/html'
+import { Router } from '@effect/ui'
+import { BrowserHost, BrowserRouter } from '@effect/ui/html'
 
-import { LocationHash } from './services/location-hash.ts'
+import { AppRoute } from './routes.ts'
 import { Site } from './site.ts'
 
-const Main = BrowserHost.mount(Site, {}, document.getElementById('app')!)
+const Main = BrowserHost.mount(Site, Router.props(AppRoute), document.getElementById('app')!)
 
-Main.pipe(Layer.provide(LocationHash.browser), Layer.launch, Effect.runFork)
+Main.pipe(Layer.provide(BrowserRouter.layer({ routes: AppRoute })), Layer.launch, Effect.runFork)

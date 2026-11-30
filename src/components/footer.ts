@@ -1,15 +1,13 @@
 import type { Html } from '@effect/ui/html'
 import { NavigationLinks, Separator } from '@effect/ui-kit'
 
-import type { SiteMessage } from '../site.ts'
-
 const links = [
   { href: 'https://ui.effect.website', label: 'Website' },
   { href: 'https://github.com/Effect-TS/ui', label: 'GitHub' },
   { href: 'https://effect.website', label: 'Effect' },
 ]
 
-export const Footer = (h: Html.H<SiteMessage>) =>
+export const Footer = <M>(h: Html.H<M>) =>
   h.footer.class('site-footer').children(
     Separator(h, {}),
     NavigationLinks(h, {

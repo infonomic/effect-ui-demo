@@ -1,0 +1,11 @@
+/*
+ * The uikit Avatar root fills its box (width and height 100%), as the React
+ * kit's users size it with a wrapper or a class. This is that wrapper.
+ */
+@layer components {
+  .demo-avatar {
+    display: inline-flex;
+    width: 3rem;
+    height: 3rem;
+  }
+}

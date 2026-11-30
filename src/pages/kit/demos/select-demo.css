@@ -1,0 +1,58 @@
+@layer overrides {
+  /*
+   * The Effect kit draws the select's positioner (and backdrop) as a manual
+   * popover in the top layer, where the browser gives it a border, padding, a
+   * background and overflow: auto. Base UI's portalled <div> has none of those,
+   * so the uikit only sets a z-index on it. Reset them, and let the popup draw
+   * the surface.
+   */
+  .infonomic-select-positioner,
+  .select-demo-backdrop {
+    border: 0;
+    padding: 0;
+    background: transparent;
+    overflow: visible;
+    color: inherit;
+  }
+
+  .infonomic-select-popup {
+    min-width: var(--anchor-width);
+    max-height: var(--available-height);
+    overflow-y: auto;
+  }
+
+  .select-demo-trigger {
+    justify-content: space-between;
+    gap: 0.75rem;
+    min-width: 12rem;
+  }
+
+  .select-demo-trigger [data-placeholder] {
+    color: var(--muted);
+  }
+
+  .select-demo-chevron {
+    width: 1rem;
+    height: 1rem;
+    transition: transform 150ms;
+  }
+
+  .select-demo-chevron[data-popup-open] {
+    transform: rotate(180deg);
+  }
+
+  .infonomic-select-item-indicator svg {
+    width: 1rem;
+    height: 1rem;
+  }
+}
+
+@layer components {
+  /*
+   * The uikit Label has no spacing of its own: an input's label gets 4px from
+   * the input wrapper, and the select contract has no label part. Match it.
+   */
+  .select-label {
+    margin-bottom: 0.25rem;
+  }
+}

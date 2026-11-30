@@ -1,7 +1,5 @@
 import type { Html } from '@effect/ui/html'
 
-import type { SiteMessage } from '../site.ts'
-
 const features = [
   [
     'Components',
@@ -18,7 +16,7 @@ const features = [
   ],
 ] as const
 
-export const About = (h: Html.H<SiteMessage>) =>
+export const About = <M>(h: Html.H<M>) =>
   h.section
     .class('about')
     .attr('id', 'about')

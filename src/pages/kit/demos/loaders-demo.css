@@ -1,0 +1,12 @@
+@layer components {
+  .demo-loaders {
+    gap: 2rem;
+  }
+
+  /* An avatar-and-two-lines placeholder, as a list row shows while it loads. */
+  .demo-shimmer {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+  }
+}
