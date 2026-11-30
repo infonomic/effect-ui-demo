@@ -3,6 +3,20 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <!-- @infonomic/uikit layer order. It must reach the browser before any stylesheet. -->
+    <style>
+      @layer base, infonomic-base, theme, infonomic-theme, infonomic-functional, infonomic-typography, components, infonomic-components, overrides, infonomic-utilities, utilities;
+    </style>
+    <script>
+      // The kit switches themes with a .dark class on <html>. Follow the OS
+      // setting, before first paint and whenever it changes.
+      {
+        const query = matchMedia('(prefers-color-scheme: dark)')
+        const apply = () => document.documentElement.classList.toggle('dark', query.matches)
+        apply()
+        query.addEventListener('change', apply)
+      }
+    </script>
     <title>Effect UI example</title>
   </head>
   <body>

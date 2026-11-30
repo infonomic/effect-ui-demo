@@ -6,9 +6,10 @@ import { About } from './components/about.ts'
 import { AppBar } from './components/app-bar.ts'
 import { Footer } from './components/footer.ts'
 import { Hero } from './components/hero.ts'
+import { KitShowcase } from './components/kit-showcase.ts'
 import { LocationHash } from './services/location-hash.ts'
 
-export const Section = Schema.Literals(['home', 'about'])
+export const Section = Schema.Literals(['home', 'about', 'kit'])
 export type Section = typeof Section.Type
 
 export const SiteModel = Schema.Struct({
@@ -22,7 +23,11 @@ export const SiteMessage = UiSchema.TaggedEnum({
 })
 export type SiteMessage = typeof SiteMessage.Type
 
-const toSection = (hash: string): Section => (hash === '#about' ? 'about' : 'home')
+const isSection = Schema.is(Section)
+const toSection = (hash: string): Section => {
+  const id = hash.slice(1)
+  return isSection(id) ? id : 'home'
+}
 
 // Follows the URL hash: nav clicks, the Back button and links all change it.
 const hashSection = Subscription.make(
@@ -49,7 +54,7 @@ export const Site = Html.component({
       .class('page')
       .children(
         AppBar(h, model.section),
-        h.main.children(Hero(h, model.installOpen), About(h)),
+        h.main.children(Hero(h, model.installOpen), About(h), KitShowcase(h, {})),
         Footer(h)
       ),
 })

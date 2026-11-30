@@ -1,0 +1,2 @@
+minimumReleaseAgeExclude:
+  - '@infonomic/uikit@7.0.0'

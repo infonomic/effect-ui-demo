@@ -1,147 +1,190 @@
-:root {
-  --fg: #16161d;
-  --muted: #5b5b6b;
-  --bg: #fff;
-  --line: #e6e6ee;
-  --accent: #3b5bdb;
-  --accent-fg: #fff;
-  color-scheme: light dark;
-  font-family: system-ui, sans-serif;
-}
-@media (prefers-color-scheme: dark) {
-  :root {
-    --fg: #ececf2;
-    --muted: #a0a0b4;
-    --bg: #111116;
-    --line: #2a2a35;
-    --accent: #7c93ff;
-    --accent-fg: #0b0b10;
+/*
+ * @infonomic/uikit global styles: reset, tokens (light and .dark), and prose.
+ * Component stylesheets come in with the class helpers that use them
+ * (`@infonomic/uikit/classes/<name>`), so only the components the site uses
+ * are bundled.
+ */
+@import "@infonomic/uikit/reset.css";
+@import "@infonomic/uikit/styles.css";
+@import "@infonomic/uikit/typography.css";
+
+/*
+ * The site's own styles, written against the kit's tokens. Every host rule
+ * sits in a named layer: unlayered rules would outrank all of the kit's.
+ */
+@layer components {
+  body {
+    background: var(--background);
+    color: var(--foreground);
+    font-family: var(--font-sans);
+    line-height: 1.5;
   }
-}
-* {
-  box-sizing: border-box;
-}
-body {
-  margin: 0;
-  background: var(--bg);
-  color: var(--fg);
-  line-height: 1.5;
-}
-a {
-  color: inherit;
-}
-.app-bar {
-  position: sticky;
-  top: 0;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 1rem;
-  padding: 0.75rem clamp(1rem, 4vw, 3rem);
-  background: var(--bg);
-  border-bottom: 1px solid var(--line);
-}
-.brand {
-  font-weight: 700;
-  text-decoration: none;
-}
-.nav-list,
-.footer-links {
-  display: flex;
-  gap: 1.25rem;
-  list-style: none;
-  margin: 0;
-  padding: 0;
-}
-.nav-link {
-  text-decoration: none;
-  color: var(--muted);
-  padding: 0.25rem 0;
-  border-bottom: 2px solid transparent;
-}
-.nav-link[data-active] {
-  color: var(--fg);
-  border-bottom-color: var(--accent);
-}
-main > section {
-  max-width: 64rem;
-  margin: 0 auto;
-  padding: clamp(2.5rem, 8vw, 6rem) clamp(1rem, 4vw, 3rem);
-  scroll-margin-top: 4rem;
-}
-.hero h1 {
-  font-size: clamp(2rem, 6vw, 3.5rem);
-  line-height: 1.1;
-  margin: 0 0 1rem;
-  max-width: 18ch;
-}
-.lede {
-  font-size: 1.2rem;
-  color: var(--muted);
-  max-width: 40ch;
-}
-.ctas {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.75rem;
-  margin-top: 2rem;
-}
-.btn {
-  display: inline-block;
-  font: inherit;
-  font-weight: 600;
-  padding: 0.7rem 1.2rem;
-  border-radius: 0.5rem;
-  border: 1px solid var(--accent);
-  cursor: pointer;
-  text-decoration: none;
-}
-.btn-primary {
-  background: var(--accent);
-  color: var(--accent-fg);
-}
-.btn-secondary {
-  background: transparent;
-  color: var(--accent);
-}
-.btn:focus-visible,
-a:focus-visible {
-  outline: 2px solid var(--accent);
-  outline-offset: 2px;
-}
-.install {
-  margin-top: 1.5rem;
-  padding: 1rem;
-  border: 1px solid var(--line);
-  border-radius: 0.5rem;
-  overflow-x: auto;
-}
-.about {
-  border-top: 1px solid var(--line);
-}
-.features {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr));
-  gap: 1.5rem;
-  list-style: none;
-  padding: 0;
-}
-.features h3 {
-  margin: 0 0 0.25rem;
-}
-.features p {
-  margin: 0;
-  color: var(--muted);
-}
-.site-footer {
-  padding: 0 clamp(1rem, 4vw, 3rem) 2rem;
-  color: var(--muted);
-}
-.site-footer [role="separator"] {
-  height: 1px;
-  background: var(--line);
-  margin-bottom: 1.5rem;
-}
-.fine-print {
-  font-size: 0.875rem;
+
+  .app-bar {
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 0.75rem clamp(1rem, 4vw, 3rem);
+    background: var(--background);
+    border-bottom: 1px solid var(--border-color);
+  }
+
+  .brand {
+    font-weight: 700;
+  }
+
+  .nav-list,
+  .footer-links {
+    display: flex;
+    gap: 1.25rem;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  .nav-link {
+    color: var(--muted);
+    padding: 0.25rem 0;
+    border-bottom: 2px solid transparent;
+  }
+
+  .nav-link[data-active] {
+    color: var(--foreground);
+    border-bottom-color: var(--primary);
+  }
+
+  .nav-link:focus-visible,
+  .brand:focus-visible {
+    outline: 2px solid var(--primary);
+    outline-offset: 2px;
+  }
+
+  main > section {
+    max-width: 64rem;
+    margin: 0 auto;
+    padding: clamp(2.5rem, 8vw, 6rem) clamp(1rem, 4vw, 3rem);
+    scroll-margin-top: 4rem;
+  }
+
+  main > section + section {
+    border-top: 1px solid var(--border-color);
+  }
+
+  .hero h1 {
+    font-size: clamp(2rem, 6vw, 3.5rem);
+    line-height: 1.1;
+    margin: 0 0 1rem;
+    max-width: 18ch;
+  }
+
+  .lede {
+    font-size: 1.2rem;
+    color: var(--muted);
+    max-width: 40ch;
+  }
+
+  .ctas {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    margin-top: 2rem;
+  }
+
+  .install {
+    margin-top: 1.5rem;
+    padding: 1rem;
+    border: 1px solid var(--border-color);
+    border-radius: var(--border-radius-md);
+    overflow-x: auto;
+  }
+
+  .about h2,
+  .kit h2 {
+    margin: 0 0 0.75rem;
+  }
+
+  .features {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr));
+    gap: 1.5rem;
+    list-style: none;
+    padding: 0;
+  }
+
+  .features h3 {
+    margin: 0 0 0.25rem;
+  }
+
+  .features p,
+  .kit-intro {
+    margin: 0;
+    color: var(--muted);
+  }
+
+  .kit-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr));
+    gap: 2rem;
+    margin-top: 2rem;
+    align-items: start;
+  }
+
+  .kit-grid h3 {
+    margin: 0 0 0.75rem;
+  }
+
+  .kit-grid h3.kit-modal-title {
+    margin-top: 2rem;
+  }
+
+  .about > p {
+    margin: 0 0 2rem;
+  }
+
+  .faq-question {
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 0.75rem 0;
+    font: inherit;
+    font-weight: 600;
+    text-align: start;
+    background: none;
+    border: 0;
+    border-bottom: 1px solid var(--border-color);
+    color: inherit;
+  }
+
+  .faq-question::after {
+    content: "+";
+    color: var(--muted);
+  }
+
+  .faq-question[data-panel-open]::after {
+    content: "\2212";
+  }
+
+  .faq-answer p {
+    margin: 0;
+    padding: 0.75rem 0;
+    color: var(--muted);
+  }
+
+  .site-footer {
+    padding: 0 clamp(1rem, 4vw, 3rem) 2rem;
+    color: var(--muted);
+  }
+
+  .site-footer [role="separator"] {
+    height: 1px;
+    background: var(--border-color);
+    margin-bottom: 1.5rem;
+  }
+
+  .fine-print {
+    font-size: 0.875rem;
+  }
 }

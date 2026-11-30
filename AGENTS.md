@@ -8,7 +8,10 @@ repository rules here; keep only Claude-specific details in `CLAUDE.md`.
 
 A small example website built with [Effect](https://effect.website) and
 [Effect UI](https://ui.effect.website) (`@effect/ui`, `@effect/ui-kit`): an app
-bar, a hero with two calls to action, an About section, and a footer. Vite
+bar, a hero with two calls to action, an About section, a showcase of kit
+components, and a footer. The headless `@effect/ui-kit` components are styled
+by [`@infonomic/uikit`](https://www.npmjs.com/package/@infonomic/uikit)'s
+framework-neutral CSS and class helpers; no React is bundled. Vite
 serves it in development and bundles it for production; `tsc` only type
 checks.
 
@@ -25,11 +28,13 @@ TypeScript 7, Effect 4.
 | `src/main.ts` | Browser entry: mounts `Site` and provides platform Layers. |
 | `src/site.ts` | Root component: Model, messages, update, the hash subscription, and the page layout. |
 | `src/site.story.test.ts`, `src/site.scene.test.ts` | Vitest tests of `Site`: a Story (update logic) and a Scene (what the view shows). |
-| `src/components/` | Stateless view functions (`app-bar.ts` exports `AppBar`, and so on), and the shared `links.ts`. |
+| `src/components/` | Stateless view functions (`app-bar.ts` exports `AppBar`, and so on), the shared `links.ts`, and `kit-showcase.ts`, a stateful component with its own tests. |
+| `src/components/ui/` | Adapters: an `@effect/ui-kit` component drawn with `@infonomic/uikit` classes (`button.ts`, `modal.ts`). |
 | `src/services/` | Platform services (`location-hash.ts` exports `LocationHash`) with their browser Layers. |
 | `src/index.ts` | The original hello-world Effect program; not part of the site. |
-| `src/style.css` | The site styles, imported by `src/main.ts`. |
-| `index.html` | Vite's entry page; loads `/src/main.ts`. |
+| `src/style.css` | Imports the uikit's global CSS, then the site styles in `@layer components`. |
+| `index.html` | Vite's entry page: the uikit layer order, the `.dark` theme script, and `/src/main.ts`. |
+| `vite.config.ts` | The uikit layer-order PostCSS plugin, and Vitest's inlining of the uikit. |
 | `tsconfig.json` | Type checking only (`noEmit`); Vite does the build. |
 
 ## Running Locally
@@ -79,6 +84,22 @@ Verification is lint, typecheck, tests, build, and serving the build (the
   `components/`, services with their Layers in `services/`, platform Layers
   provided only in the entry module.
 
+## Styling
+
+- **Classes come from `@infonomic/uikit/classes/<name>`** (`buttonClasses`,
+  `tabsClasses`, `modalClasses`, ...). Importing a helper also loads that
+  component's stylesheet, so don't import `css/<name>.css` as well. Put the
+  helper's whole string on each part; never hard-code the generated class
+  names. Each part's classes and state attributes are in the uikit contract,
+  `node_modules/@infonomic/uikit/dist/**/<name>.contract.d.ts`.
+- **Every site rule sits in a named layer**: site styles in `components`,
+  restyles of kit parts (via the plain `infonomic-*` hooks) and brand tokens in
+  `overrides`. An unlayered rule outranks all of the kit's CSS.
+- **Use the kit's tokens** (`--background`, `--foreground`, `--muted`,
+  `--border-color`, `--primary`, ...), which switch with the theme.
+- **Dark mode is a `.dark` class on `<html>`**, set by the script in
+  `index.html` from the OS setting.
+
 ## Things That Bite
 
 - **`@effect/ui` and `@effect/ui-kit` move together.** Both must be on the
@@ -90,6 +111,11 @@ Verification is lint, typecheck, tests, build, and serving the build (the
   resolves them by condition: the development targets under `pnpm dev`, the
   production ones (`devOff.js`, `hotOff.js`) under `pnpm build`. Don't alias
   them.
+- **The uikit layer order must reach the browser first.** Keep both the inline
+  `@layer` statement in `index.html` and the PostCSS plugin in
+  `vite.config.ts`; a layer's rank is fixed where its name first appears.
+- **Vitest must inline `@infonomic/uikit`** (`test.server.deps.inline`): its
+  `classes/*` entries import `.css`, which Node can't load.
 - **`npx` is blocked here** by `devEngines` (pnpm only). Use `pnpm exec`.
 - **Subscriptions read services, never globals.** The Effect UI guide requires
   a subscription's source to be a service or the clock, so it can be tested;
@@ -101,6 +127,7 @@ Verification is lint, typecheck, tests, build, and serving the build (the
 |---|---|
 | How do I write an Effect UI component, command, subscription, or test? | `node_modules/@effect/ui/AGENTS.md` (matches the installed snapshot) |
 | Which kit components exist, and what parts does one have? | `node_modules/@effect/ui-kit/README.md`, then `node_modules/@effect/ui-kit/src/<Name>.ts` |
+| Which uikit classes style a part, and what state does it read? | `node_modules/@infonomic/uikit/README.md` ("Using the kit with other frameworks"), then the component's `*.contract.d.ts` |
 | What changed in a newer snapshot? | Effect-TS/ui on GitHub: commits and `.changeset/` |
 | Effect itself | The installed `effect` source and `.d.ts` files |
 
