@@ -33,7 +33,7 @@ Node 26, and 22 and 24 have not been run here.
 | `src/site.ts` | Root component: holds the route and `#hash` (for the nav highlight), and picks the page. |
 | `src/pages/home-page.ts` | The page at `/`: hero and About. |
 | `src/pages/kit/kit-page.ts` | The page at `/kit`: a grid of demo panels (`demo-panel.ts`, a uikit Card), packed as masonry by the `lay-out-masonry.ts` mount. |
-| `src/pages/kit/demos/` | One demo per file: a stateful component that holds the demo's state, or a view function for static markup. Each draws its component with the adapter from `src/components/ui/`, except the Toast demo, which still draws its toasts itself. |
+| `src/pages/kit/demos/` | One demo per file: a stateful component that holds the demo's state, or a view function for static markup. Each draws its component with the adapter from `src/components/ui/`. |
 | `src/services/` | Platform services with their browser Layers: `color-theme.ts` (`ColorTheme`: the `.dark` class, the saved choice, the OS setting) and `clipboard.ts` (`Clipboard`: writing text). |
 | `src/components/` | Shared stateless view functions (`app-bar.ts` exports `AppBar`, and so on) and the nav's `links.ts`. |
 | `src/components/ui/` | The site's component kit, one adapter per file: an `@effect/ui-kit` component drawn with `@infonomic/uikit` classes (`tabs.ts`, `select.ts`, `checkbox.ts`, ...), or uikit markup with no kit behaviour (`alert.ts`, `badge.ts`, `table.ts`, ...). The table on `/kit` lists them all. Also the uikit's icons (`intent-icon.ts`, `check-icon.ts`), `defined.ts` for passing optional options through, and `code-block.ts`: Prism-highlighted code in the Byline One Light and One Dark palettes, with a copy button. |
@@ -105,10 +105,11 @@ script. Only deploy when asked to.
   items and tabs go in as data; content goes in as `View.Input`, or through a
   function for a panel only drawn while it shows. An adapter that wraps a kit
   component of the same name imports it with an alias
-  (`Select as KitSelect`). The `/kit` demos only hold state and lay out
-  (Toast is not extracted yet). An adapter's own buttons that the kit doesn't
-  wire take `type="button"`, so they never submit a form: the kit's Toggle and
-  Tooltip trigger set no type.
+  (`Select as KitSelect`), except `Toaster`, which keeps the kit's
+  `ToastProvider` name free for senders' `$.send(ToastProvider, ...)`. The
+  `/kit` demos only hold state and lay out. An adapter's own buttons that the
+  kit doesn't wire take `type="button"`, so they never submit a form: the
+  kit's Toggle and Tooltip trigger set no type.
 
 ## Styling
 

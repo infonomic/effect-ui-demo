@@ -28,6 +28,7 @@ const adapters = [
   { name: 'Shimmer', file: 'shimmer.ts', kit: null, uikit: 'shimmer' },
   { name: 'Table', file: 'table.ts', kit: null, uikit: 'table' },
   { name: 'Tabs', file: 'tabs.ts', kit: 'Tabs', uikit: 'tabs' },
+  { name: 'Toast', file: 'toast.ts', kit: 'ToastProvider', uikit: 'toast' },
   { name: 'Text area', file: 'text-area.ts', kit: 'Field', uikit: 'text-area' },
   { name: 'Text field', file: 'text-field.ts', kit: 'Field, Input', uikit: 'input' },
   { name: 'Tooltip', file: 'tooltip.ts', kit: 'Tooltip, TooltipProvider', uikit: 'tooltip' },

@@ -5,16 +5,12 @@ import { Command, UiSchema } from '@effect/ui'
 import { Html } from '@effect/ui/html'
 import { ToastProvider } from '@effect/ui-kit'
 
-import { buttonClasses } from '@infonomic/uikit/classes/button'
-import { toastClasses } from '@infonomic/uikit/classes/toast'
-
 import { Button } from '../../../components/ui/button.ts'
-import { CloseIcon, IntentIcon } from '../../../components/ui/intent-icon.ts'
+import { Toaster } from '../../../components/ui/toast.ts'
 import { DemoPanel } from '../demo-panel.ts'
 
 export const ToastIntent = Schema.Literals(['success', 'info', 'warning', 'danger'])
 export type ToastIntent = typeof ToastIntent.Type
-const isToastIntent = Schema.is(ToastIntent)
 
 const content: Record<ToastIntent, { readonly title: string; readonly description: string }> = {
   success: { title: 'Saved', description: 'Your changes are safe.' },
@@ -109,10 +105,8 @@ export const ToastDemoMessage = UiSchema.TaggedEnum({
 export type ToastDemoMessage = typeof ToastDemoMessage.Type
 
 /**
- * The Effect kit ToastProvider with the uikit Toast anatomy, laid out as the
- * React Toast: a header with the time and the close button, then the title
- * with its intent icon, then the description. In the bottom right corner. The
- * provider is inside the demo, so nothing above it needs one.
+ * The Toaster adapter, with the time each toast was posted beside its close
+ * button. The provider is inside the demo, so nothing above it needs one.
  */
 export const ToastDemo = Html.component({
   name: 'ToastDemo',
@@ -130,60 +124,22 @@ export const ToastDemo = Html.component({
       description:
         'Each button posts a toast. Hover the stack to pause the timers; Escape closes the focused one.',
       children: [
-        ToastProvider(h, {
-          props: { limit: 3 },
-          view: (toastProvider) =>
-            h.div.children(
-              ToastButtons(h, {
-                onEmit: { Posted: ({ id, at }) => ToastDemoMessage.PostedToast({ id, at }) },
-              }),
-              toastProvider
-                .viewport(
-                  h.div.class(
-                    `${toastClasses.viewport({ position: 'bottom-right' })} toast-viewport`
-                  )
-                )
-                .children(
-                  toastProvider.toasts.map((toast) => {
-                    const intent = isToastIntent(toast.type) ? toast.type : 'success'
-                    const at = model.postedAt[toast.id]
-                    return toastProvider
-                      .root({ element: h.div.class(toastClasses.root), toast })
-                      .children(
-                        toastProvider
-                          .content({ element: h.div.class(toastClasses.content), toast })
-                          .children(
-                            h.div.class(toastClasses.header).children(
-                              at === undefined
-                                ? null
-                                : h.time
-                                    .class('toast-time')
-                                    .attr('datetime', new Date(at).toISOString())
-                                    .children(timeFormat.format(at)),
-                              toastProvider
-                                .close({
-                                  element: h.button.class(
-                                    `${buttonClasses({ intent, variant: 'filled', size: 'sm' })} ${toastClasses.close}`
-                                  ),
-                                  toast,
-                                })
-                                .attr('aria-label', 'Close')
-                                .children(CloseIcon(h))
-                            ),
-                            toastProvider
-                              .title({ element: h.div.class(toastClasses.title), toast })
-                              .children(IntentIcon(h, intent), toast.title ?? ''),
-                            toastProvider
-                              .description({
-                                element: h.div.class(toastClasses.description),
-                                toast,
-                              })
-                              .children(toast.description ?? '')
-                          )
-                      )
-                  })
-                )
-            ),
+        Toaster(h, {
+          limit: 3,
+          meta: (toast) => {
+            const at = model.postedAt[toast.id]
+            return at === undefined
+              ? null
+              : h.time
+                  .class('toast-time')
+                  .attr('datetime', new Date(at).toISOString())
+                  .children(timeFormat.format(at))
+          },
+          children: [
+            ToastButtons(h, {
+              onEmit: { Posted: ({ id, at }) => ToastDemoMessage.PostedToast({ id, at }) },
+            }),
+          ],
         }),
       ],
     }),

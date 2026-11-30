@@ -1,0 +1,29 @@
+@layer overrides {
+  /*
+   * The Effect kit's toast viewport is a manual popover: the browser gives it
+   * inset: 0, margin: auto, a border, padding, a background and overflow: auto.
+   * The uikit viewport (written for Base UI's plain portalled div) sets only
+   * some of its edges, so the popover's top: 0 would stretch it to the full
+   * height. Undo the popover box; the uikit position class still places it.
+   */
+  .infonomic-toast-viewport.toast-viewport {
+    top: auto;
+    margin: 0;
+    border: 0;
+    padding: 0;
+    background: none;
+    overflow: visible;
+    color: inherit;
+  }
+
+  .infonomic-toast-root .infonomic-toast-close {
+    font-size: 0.875rem;
+    line-height: 1;
+  }
+
+  /* The intent icon beside the title. */
+  .infonomic-toast-title {
+    align-items: center;
+    gap: 0.375rem;
+  }
+}
