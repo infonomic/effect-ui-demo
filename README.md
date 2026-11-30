@@ -4,6 +4,8 @@ An example website built with [Effect](https://effect.website) and
 [Effect UI](https://ui.effect.website), styled with
 [`@infonomic/uikit`](https://www.npmjs.com/package/@infonomic/uikit).
 
+**Live demo:** <https://an-effect-ui-demo.vercel.app/>
+
 ![The home page hero: the headline "Build interfaces as Effect programs" above four cards, View, Message, Update and Model, joined in a loop](public/og.png)
 
 Made by [Infonomic](https://infonomic.io).
