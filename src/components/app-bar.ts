@@ -15,12 +15,16 @@ export interface AppBarOptions<M> {
 export const AppBar = <M>(h: Html.H<M>, { current, theme, onToggleTheme }: AppBarOptions<M>) =>
   h.header.class('app-bar').children(
     // Branding: the Effect logo, drawn by CSS as a mask so it takes the text
-    // colour in both themes. The link is named for screen readers.
+    // colour in both themes, and a superscript "Demo", so the site doesn't
+    // read as Effect's own. The link is named for screen readers.
     h.a
       .class('brand')
       .attr('href', '/')
-      .attr('aria-label', 'Effect UI home')
-      .children(h.span.class('brand-logo').attr('aria-hidden', 'true')),
+      .attr('aria-label', 'Effect UI demo, home')
+      .children(
+        h.span.class('brand-logo').attr('aria-hidden', 'true'),
+        h.sup.class('brand-tag').attr('aria-hidden', 'true').children('Demo')
+      ),
     h.div.class('app-bar-end').children(
       NavigationLinks(h, {
         key: 'main',

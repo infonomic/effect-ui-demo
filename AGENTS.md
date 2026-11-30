@@ -110,7 +110,10 @@ Verification is lint, typecheck, tests, build, and serving the build (the
   reading the same key. Both also set a `.light` class, `color-scheme` and the
   `color-scheme` meta tag, as the Infonomic sites' switcher does, and the
   toggle draws both icons so CSS picks the right one from first paint.
-- **Highlighted code** uses `prismjs` directly (no React): `tokenize` in
+- **Highlighted code** uses `prismjs` in manual mode (`prism-manual.ts` must be
+  imported before `prismjs`): left automatic, Prism rewrites every
+  `language-*` element in the page, and Effect UI's updates to that code stop
+  showing. `tokenize` in
   `src/components/ui/code-block.ts` is pure, and `CodeBlock` renders the
   tokens with Prism's `token <type>` classes. Load another language by
   importing its component (`prismjs/components/prism-<lang>.js`) and declaring

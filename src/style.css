@@ -35,8 +35,21 @@
 
   .brand {
     display: inline-flex;
-    align-items: center;
+    align-items: flex-start;
+    gap: 0.3rem;
     color: var(--foreground);
+  }
+
+  /* "Demo", set as a superscript: small, muted, riding above the wordmark. */
+  .brand-tag {
+    position: relative;
+    top: -0.45em;
+    font-size: 0.6875rem;
+    font-weight: 500;
+    line-height: 1;
+    letter-spacing: 0.01em;
+    color: var(--muted);
+    vertical-align: baseline;
   }
 
   /* The logo file is white; as a mask it takes the link's colour instead. */
@@ -147,17 +160,42 @@
     border-top: 1px solid var(--border-color);
   }
 
+  /*
+   * Home hero: the pitch on the left, and on the right the page's own update
+   * loop (MessageLoop), live. Two columns from 60rem, stacked below.
+   */
+  .home > .hero {
+    max-width: 76rem;
+  }
+
+  .hero {
+    display: grid;
+    gap: clamp(2rem, 5vw, 4rem);
+    align-items: center;
+  }
+
+  @media (min-width: 60rem) {
+    .hero {
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+    }
+  }
+
   .hero h1 {
-    font-size: clamp(2rem, 6vw, 3.5rem);
-    line-height: 1.1;
-    margin: 0 0 1rem;
-    max-width: 18ch;
+    font-size: clamp(2.25rem, 5.5vw, 3.75rem);
+    font-weight: 650;
+    letter-spacing: -0.03em;
+    line-height: 1.02;
+    margin: 0 0 1.25rem;
+    max-width: 12ch;
+    text-wrap: balance;
   }
 
   .lede {
-    font-size: 1.2rem;
+    font-size: 1.125rem;
+    line-height: 1.6;
     color: var(--muted);
-    max-width: 40ch;
+    max-width: 46ch;
+    margin: 0;
   }
 
   .ctas {
@@ -168,11 +206,231 @@
   }
 
   .install {
-    margin-top: 1.5rem;
-    padding: 1rem;
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    margin-top: 1.25rem;
+    padding: 0.5rem 0.5rem 0.5rem 1rem;
     border: 1px solid var(--border-color);
     border-radius: var(--border-radius-md);
-    overflow-x: auto;
+    max-width: 100%;
+  }
+
+  .install code {
+    flex: 1;
+    min-width: 0;
+    overflow-wrap: anywhere;
+    font-size: 0.8125rem;
+    line-height: 1.5;
+  }
+
+  .install-copy {
+    flex: none;
+  }
+
+  /* The loop panel: the diagram on top, the Model and messages beneath. */
+  .loop {
+    margin: 0;
+    display: grid;
+    gap: 1.5rem;
+    padding: clamp(1.25rem, 3vw, 2rem);
+    border: 1px solid var(--border-color);
+    border-radius: var(--border-radius-lg);
+  }
+
+  .loop-diagram {
+    justify-self: center;
+    width: min(100%, 22rem);
+  }
+
+  .loop-diagram svg {
+    display: block;
+    width: 100%;
+    height: auto;
+    overflow: visible;
+  }
+
+  .loop-arc {
+    fill: none;
+    stroke: var(--border-color);
+    stroke-width: 1.5;
+    stroke-linecap: round;
+  }
+
+  .loop-arrowhead {
+    fill: none;
+    stroke: var(--muted);
+    stroke-width: 1.5;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  .loop-station {
+    fill: var(--background);
+    stroke: var(--muted);
+    stroke-width: 1.5;
+  }
+
+  .loop-label {
+    fill: var(--muted);
+    font-size: 13px;
+  }
+
+  /*
+   * The cycle, 5 seconds: the pulse goes round from `message` in the first
+   * 1.8s (36%), lighting each station as it passes, then the loop rests.
+   * Keyed by the latest message, so a press restarts it at once.
+   */
+  .loop-pulse {
+    fill: var(--primary);
+    transform-origin: 0 0;
+    animation: loop-travel 5s cubic-bezier(0.45, 0, 0.25, 1) infinite;
+  }
+
+  .loop-glow {
+    fill: var(--primary);
+    opacity: 0;
+    animation: loop-glow 5s ease-out infinite;
+  }
+
+  .loop-glow-1 {
+    animation-delay: 0.6s;
+  }
+
+  .loop-glow-2 {
+    animation-delay: 1.2s;
+  }
+
+  .loop-glow-3 {
+    animation-delay: 1.8s;
+  }
+
+  @keyframes loop-travel {
+    0% {
+      transform: rotate(90deg);
+      opacity: 0;
+    }
+
+    3% {
+      opacity: 1;
+    }
+
+    36% {
+      transform: rotate(360deg);
+      opacity: 1;
+    }
+
+    42%,
+    100% {
+      transform: rotate(360deg);
+      opacity: 0;
+    }
+  }
+
+  @keyframes loop-glow {
+    0% {
+      opacity: 0;
+    }
+
+    2% {
+      opacity: 0.28;
+    }
+
+    12%,
+    100% {
+      opacity: 0;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .loop-pulse,
+    .loop-glow {
+      display: none;
+    }
+  }
+
+  .loop-state {
+    display: grid;
+    gap: 1.25rem;
+    min-width: 0;
+  }
+
+  @media (min-width: 36rem) {
+    .loop-state {
+      grid-template-columns: minmax(0, 0.8fr) minmax(0, 1fr);
+    }
+  }
+
+  .loop-state > div {
+    min-width: 0;
+  }
+
+  .loop-heading {
+    margin: 0 0 0.375rem;
+    font-size: 0.8125rem;
+    font-weight: 500;
+    color: var(--muted);
+  }
+
+  .loop-state .code-scroller {
+    padding: 0.625rem 0.75rem;
+  }
+
+  .loop-log {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    font-size: 0.8125rem;
+  }
+
+  /* Number, then the message's name with what it changed under it. */
+  .loop-log li {
+    display: grid;
+    grid-template-columns: 1.25rem minmax(0, 1fr);
+    column-gap: 0.5rem;
+    align-items: baseline;
+    padding: 0.375rem 0;
+    border-top: 1px solid var(--border-color);
+  }
+
+  .loop-log .loop-note {
+    grid-column: 2;
+  }
+
+  /* The message's number: the order they arrived in. */
+  .loop-n {
+    color: var(--muted);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .loop-log li:first-child .loop-message {
+    color: var(--primary);
+  }
+
+  .loop-message {
+    font-size: inherit;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .loop-note {
+    color: var(--muted);
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  /* Room for the four messages the log keeps, so the hero doesn't shift. */
+  .loop-log,
+  .loop-empty {
+    min-height: 13.25rem;
+  }
+
+  .loop-empty {
+    margin: 0;
+    font-size: 0.8125rem;
+    color: var(--muted);
   }
 
   .about h2 {
