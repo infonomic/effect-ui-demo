@@ -6,8 +6,8 @@ import { Checkbox, CheckboxGroup } from '@effect/ui-kit'
 import { checkboxClasses } from '@infonomic/uikit/classes/checkbox'
 import { checkboxGroupClasses } from '@infonomic/uikit/classes/checkbox-group'
 
+import { CheckIcon } from '../../../components/ui/check-icon.ts'
 import { DemoPanel } from '../demo-panel.ts'
-import { CheckIcon } from './check-icon.ts'
 
 export const toppings = [
   { value: 'cheese', label: 'Cheese' },

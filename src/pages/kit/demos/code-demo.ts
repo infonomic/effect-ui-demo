@@ -1,22 +1,24 @@
+import './code-demo.css'
+
 import { Effect, Schema } from 'effect'
 import { Command, Component, UiSchema } from '@effect/ui'
 import { Html } from '@effect/ui/html'
-import { Tabs } from '@effect/ui-kit'
-
-import { buttonClasses } from '@infonomic/uikit/classes/button'
-import { tabsClasses } from '@infonomic/uikit/classes/tabs'
 
 import buttonSource from '../../../components/ui/button.ts?raw'
 import { CodeBlock, type CodeLanguage, tokenize } from '../../../components/ui/code-block.ts'
+import { Tabs } from '../../../components/ui/tabs.ts'
+import tabsAdapterSource from '../../../components/ui/tabs.ts?raw'
 import { Clipboard } from '../../../services/clipboard.ts'
 import { DemoPanel } from '../demo-panel.ts'
 import tabsSceneSource from './tabs-demo.scene.test.ts?raw'
 import tabsSource from './tabs-demo.ts?raw'
 
 // Real files from this repo, read at build time: the Tabs panel on this page,
-// its Scene test, and the adapter that styles the Effect kit Button.
+// the adapter it draws the tabs with, its Scene test, and the adapter that
+// styles the Effect kit Button.
 const files = [
   { value: 'tabs-demo', label: 'tabs-demo.ts', language: 'typescript', source: tabsSource },
+  { value: 'tabs', label: 'ui/tabs.ts', language: 'typescript', source: tabsAdapterSource },
   {
     value: 'tabs-scene',
     label: 'tabs-demo.scene.test.ts',
@@ -102,44 +104,23 @@ export const CodeDemoNoDeps = Html.component({
       id: 'code',
       title: 'Code',
       description:
-        'The source of the Tabs panel on this page, highlighted with Prism in the Byline One Light and One Dark palettes.',
+        'The Tabs panel on this page: the demo, the adapter that draws it, its Scene test, and the Button adapter. Highlighted with Prism in the Byline One Light and One Dark palettes.',
       span: 'full',
       children: [
         Tabs(h, {
-          props: { value: model.file, tabs: files.map(({ value }) => ({ value })) },
-          onEmit: { Selected: ({ value }) => CodeDemoMessage.SelectedCodeTab({ value }) },
-          view: (tabsParts) =>
-            tabsParts.root(h.div.class(`${tabsClasses.root} code-tabs`)).children(
-              tabsParts.list(h.div.class(tabsClasses.list)).children(
-                files.map((file) =>
-                  tabsParts
-                    .tab({
-                      element: h.button.class(
-                        `${buttonClasses({
-                          size: 'sm',
-                          variant: file.value === model.file ? 'filled' : 'outlined',
-                        })} ${tabsClasses.trigger}`
-                      ),
-                      value: file.value,
-                    })
-                    .children(file.label)
-                )
-              ),
-              files.map((file) =>
-                tabsParts
-                  .panel({ element: h.div.class(tabsClasses.content), value: file.value })
-                  ?.children(
-                    CodeBlock(h, {
-                      tokens: tokens.get(file.value) ?? [],
-                      language: file.language,
-                      copy: {
-                        onPress: CodeDemoMessage.PressedCopyCode({ file: file.value }),
-                        copied: model.copied === file.value,
-                      },
-                    })
-                  )
-              )
-            ),
+          value: model.file,
+          tabs: files,
+          className: 'code-tabs',
+          onSelect: (value) => CodeDemoMessage.SelectedCodeTab({ value }),
+          panel: (file) =>
+            CodeBlock(h, {
+              tokens: tokens.get(file.value) ?? [],
+              language: file.language,
+              copy: {
+                onPress: CodeDemoMessage.PressedCopyCode({ file: file.value }),
+                copied: model.copied === file.value,
+              },
+            }),
         }),
       ],
     }),

@@ -1,0 +1,15 @@
+@layer overrides {
+  /*
+   * The Code panel's tabs are file names, which the uikit keeps on one line
+   * each. Together they are wider than a phone, so let the list wrap: each
+   * tab keeps its own width and the row's spare space is shared out.
+   */
+  .code-tabs .infonomic-tabs-list {
+    flex-wrap: wrap;
+  }
+
+  .code-tabs .infonomic-tabs-trigger {
+    flex: 1 1 auto;
+    width: auto;
+  }
+}

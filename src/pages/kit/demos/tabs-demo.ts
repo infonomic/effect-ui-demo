@@ -1,11 +1,8 @@
 import { Schema } from 'effect'
 import { UiSchema } from '@effect/ui'
 import { Html } from '@effect/ui/html'
-import { Tabs } from '@effect/ui-kit'
 
-import { buttonClasses } from '@infonomic/uikit/classes/button'
-import { tabsClasses } from '@infonomic/uikit/classes/tabs'
-
+import { Tabs } from '../../../components/ui/tabs.ts'
 import { DemoPanel } from '../demo-panel.ts'
 
 const tabs = [
@@ -46,31 +43,10 @@ export const TabsDemo = Html.component({
       description: 'Arrow keys move between tabs. Each tab is drawn as a uikit Button.',
       children: [
         Tabs(h, {
-          props: { value: model.tab, tabs: tabs.map(({ value }) => ({ value })) },
-          onEmit: { Selected: ({ value }) => TabsDemoMessage.SelectedTab({ value }) },
-          view: (tabsParts) =>
-            tabsParts.root(h.div.class(tabsClasses.root)).children(
-              tabsParts.list(h.div.class(tabsClasses.list)).children(
-                tabs.map((tab) =>
-                  tabsParts
-                    .tab({
-                      element: h.button.class(
-                        `${buttonClasses({
-                          size: 'sm',
-                          variant: tab.value === model.tab ? 'filled' : 'outlined',
-                        })} ${tabsClasses.trigger}`
-                      ),
-                      value: tab.value,
-                    })
-                    .children(tab.label)
-                )
-              ),
-              tabs.map((tab) =>
-                tabsParts
-                  .panel({ element: h.div.class(tabsClasses.content), value: tab.value })
-                  ?.children(h.p.children(tab.body))
-              )
-            ),
+          value: model.tab,
+          tabs,
+          onSelect: (value) => TabsDemoMessage.SelectedTab({ value }),
+          panel: (tab) => h.p.children(tab.body),
         }),
       ],
     }),

@@ -1,13 +1,11 @@
 @layer overrides {
   /*
-   * The Effect kit draws the select's positioner (and backdrop) as a manual
-   * popover in the top layer, where the browser gives it a border, padding, a
-   * background and overflow: auto. Base UI's portalled <div> has none of those,
-   * so the uikit only sets a z-index on it. Reset them, and let the popup draw
-   * the surface.
+   * The Effect kit draws the select's positioner as a manual popover in the
+   * top layer, where the browser gives it a border, padding, a background and
+   * overflow: auto. Base UI's portalled <div> has none of those, so the uikit
+   * only sets a z-index on it. Reset them, and let the popup draw the surface.
    */
-  .infonomic-select-positioner,
-  .select-demo-backdrop {
+  .infonomic-select-positioner {
     border: 0;
     padding: 0;
     background: transparent;
@@ -21,23 +19,24 @@
     overflow-y: auto;
   }
 
-  .select-demo-trigger {
+  /* The trigger is a uikit Button: the value on the left, the chevron on the right. */
+  .select-trigger {
     justify-content: space-between;
     gap: 0.75rem;
     min-width: 12rem;
   }
 
-  .select-demo-trigger [data-placeholder] {
+  .select-trigger [data-placeholder] {
     color: var(--muted);
   }
 
-  .select-demo-chevron {
+  .select-chevron {
     width: 1rem;
     height: 1rem;
     transition: transform 150ms;
   }
 
-  .select-demo-chevron[data-popup-open] {
+  .select-chevron[data-popup-open] {
     transform: rotate(180deg);
   }
 
