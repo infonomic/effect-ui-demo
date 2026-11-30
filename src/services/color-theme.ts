@@ -11,7 +11,9 @@ const isTheme = Schema.is(Theme)
 /**
  * The page's colour theme. The uikit switches themes with a `.dark` class on
  * `<html>`. Until the reader chooses, the theme follows the OS setting; a
- * choice is remembered across visits.
+ * choice is remembered across visits. As the Infonomic sites' switcher does,
+ * it also sets a `.light` class and `color-scheme`, so the browser's own
+ * scrollbars and form controls match.
  */
 export class ColorTheme extends Context.Service<
   ColorTheme,
@@ -39,7 +41,13 @@ export class ColorTheme extends Context.Service<
       }
       const current = (): Theme => stored() ?? (media.matches ? 'dark' : 'light')
       const apply = (theme: Theme) => {
-        document.documentElement.classList.toggle('dark', theme === 'dark')
+        const root = document.documentElement
+        root.classList.toggle('dark', theme === 'dark')
+        root.classList.toggle('light', theme === 'light')
+        root.style.colorScheme = theme
+        document
+          .querySelector('meta[name="color-scheme"]')
+          ?.setAttribute('content', theme === 'dark' ? 'dark light' : 'light dark')
         for (const listener of listeners) listener(theme)
       }
 

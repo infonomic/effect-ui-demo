@@ -107,7 +107,9 @@ Verification is lint, typecheck, tests, build, and serving the build (the
   `theme`) or else the OS setting. After that the `ColorTheme` service owns
   it: the app bar toggle runs `ChooseTheme`, and `Site` mirrors the theme
   through the `theme` subscription. Keep the head script and the service
-  reading the same key.
+  reading the same key. Both also set a `.light` class, `color-scheme` and the
+  `color-scheme` meta tag, as the Infonomic sites' switcher does, and the
+  toggle draws both icons so CSS picks the right one from first paint.
 - **A demo's own CSS** goes in `src/pages/kit/demos/<name>-demo.css`, imported
   by the demo and wrapped in a named layer.
 

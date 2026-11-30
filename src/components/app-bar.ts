@@ -50,6 +50,11 @@ export const AppBar = <M>(h: Html.H<M>, { current, theme, onToggleTheme }: AppBa
       })
         .class('theme-toggle')
         .attr('aria-label', theme === 'dark' ? 'Switch to light theme' : 'Switch to dark theme')
-        .children(theme === 'dark' ? SunIcon(h) : MoonIcon(h))
+        // Both icons are drawn; CSS shows one from the class on <html>, so the
+        // right icon is there from first paint, before the theme is reported.
+        .children(
+          h.span.class('theme-icon-slot theme-icon-sun').children(SunIcon(h)),
+          h.span.class('theme-icon-slot theme-icon-moon').children(MoonIcon(h))
+        )
     )
   )

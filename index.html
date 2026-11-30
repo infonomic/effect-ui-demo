@@ -7,19 +7,30 @@
     <style>
       @layer base, infonomic-base, theme, infonomic-theme, infonomic-functional, infonomic-typography, components, infonomic-components, overrides, infonomic-utilities, utilities;
     </style>
+    <meta name="color-scheme" content="light dark" />
     <script>
       // The kit switches themes with a .dark class on <html>. Set it before
       // first paint: the reader's saved choice, or else the OS setting. After
       // that, the ColorTheme service (src/services/color-theme.ts) owns it.
+      // The .light class and color-scheme follow the Infonomic sites' switcher.
       {
         let stored = null
         try {
           stored = localStorage.getItem('theme')
+          if (stored !== null && stored !== 'light' && stored !== 'dark') {
+            localStorage.removeItem('theme')
+            stored = null
+          }
         } catch {}
-        const dark =
-          stored === 'dark' ||
-          (stored !== 'light' && matchMedia('(prefers-color-scheme: dark)').matches)
-        document.documentElement.classList.toggle('dark', dark)
+        const theme =
+          stored ?? (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light')
+        const root = document.documentElement
+        root.classList.toggle('dark', theme === 'dark')
+        root.classList.toggle('light', theme === 'light')
+        root.style.colorScheme = theme
+        document
+          .querySelector('meta[name="color-scheme"]')
+          .setAttribute('content', theme === 'dark' ? 'dark light' : 'light dark')
       }
     </script>
     <title>Effect UI example</title>
