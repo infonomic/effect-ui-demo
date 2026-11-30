@@ -32,11 +32,15 @@ export const tokenize = (code: string, language: CodeLanguage): ReadonlyArray<Pr
 const contentOf = (content: Prism.TokenStream): ReadonlyArray<PrismToken> =>
   typeof content === 'string' ? [content] : Array.isArray(content) ? content : [content]
 
+/**
+ * Tokens as spans, for code set outside a CodeBlock: put `code-tokens` on an
+ * ancestor for the palette.
+ */
 // Prism's own class names (`token keyword`), so the palette in code-block.css
 // reads like any Prism theme. Plain text stays a text node. No keys: a token
 // list is never reordered, and position keys would keep a token's old text
 // when the code changes (a Model that goes from `false` to `true`).
-const renderTokens = <M>(
+export const Tokens = <M>(
   h: Html.H<M>,
   tokens: ReadonlyArray<PrismToken>
 ): Array<string | View.Content<M>> =>
@@ -45,7 +49,7 @@ const renderTokens = <M>(
     const alias = token.alias === undefined ? [] : [token.alias].flat()
     return h.span
       .class(['token', token.type, ...alias].join(' '))
-      .children(renderTokens(h, contentOf(token.content)))
+      .children(Tokens(h, contentOf(token.content)))
   })
 
 const CopyIcon = <M>(h: Html.H<M>) =>
@@ -92,7 +96,7 @@ export interface CodeBlockOptions<M> {
  * and One Dark), switched by the `.dark` class on `<html>`.
  */
 export const CodeBlock = <M>(h: Html.H<M>, { tokens, language, copy }: CodeBlockOptions<M>) =>
-  h.div.class('code-block').children(
+  h.div.class('code-block code-tokens').children(
     copy === undefined
       ? null
       : h.span.class(`${copyButtonClasses.container} code-copy`).children(
@@ -113,5 +117,5 @@ export const CodeBlock = <M>(h: Html.H<M>, { tokens, language, copy }: CodeBlock
     h.pre
       .class(`code-scroller language-${language}`)
       .attr('tabindex', '0')
-      .children(h.code.class(`language-${language}`).children(renderTokens(h, tokens)))
+      .children(h.code.class(`language-${language}`).children(Tokens(h, tokens)))
   )

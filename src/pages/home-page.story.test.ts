@@ -14,10 +14,14 @@ describe('HomePage story', () => {
         s.model.log.map((entry) => entry.n),
         [6, 5, 4, 3]
       )
-      assert.deepStrictEqual(s.model.log[0], {
+      assert.deepInclude(s.model.log[0], {
         n: 6,
         message: 'ToggledInstall',
         note: 'installOpen: false',
+        sender: 'a press',
+        changed: 'installOpen',
+        installOpen: false,
+        copied: false,
       })
     })
   )

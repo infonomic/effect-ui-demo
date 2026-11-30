@@ -5,7 +5,7 @@
  * and Prism's token classes mapped onto them as its `theme.ts` maps them.
  */
 @layer components {
-  .code-block {
+  .code-tokens {
     /* Prism One Light. */
     --code-background: hsl(230, 1%, 98%);
     --code-text: hsl(230, 8%, 24%);
@@ -21,7 +21,9 @@
     --code-border: color-mix(in srgb, var(--theme-400) 20%, white);
     --code-scroll-thumb: color-mix(in srgb, var(--theme-400) 40%, white);
     --code-scroll-track: color-mix(in srgb, var(--theme-400) 8%, white);
+  }
 
+  .code-block {
     position: relative;
     min-width: 0;
     border: 1px solid var(--code-border);
@@ -31,7 +33,7 @@
     color-scheme: light;
   }
 
-  :root.dark .code-block {
+  :root.dark .code-tokens {
     /* Prism One Dark syntax colours, on Byline's dark code surface. */
     --code-background: color-mix(in srgb, var(--gray-950) 80%, transparent);
     --code-text: hsl(220, 14%, 71%);
@@ -47,7 +49,9 @@
     --code-border: var(--theme-600);
     --code-scroll-thumb: var(--theme-400);
     --code-scroll-track: var(--theme-900);
+  }
 
+  :root.dark .code-block {
     color-scheme: dark;
   }
 
@@ -77,56 +81,56 @@
   }
 
   /* Token colours, as Byline's theme.ts maps Prism's token types. */
-  .code-block .token:is(.comment, .prolog, .cdata) {
+  .code-tokens .token:is(.comment, .prolog, .cdata) {
     color: var(--code-comment);
     font-style: italic;
   }
 
-  .code-block .token:is(.doctype, .entity, .important) {
+  .code-tokens .token:is(.doctype, .entity, .important) {
     color: var(--code-text);
   }
 
-  .code-block .token.punctuation {
+  .code-tokens .token.punctuation {
     color: var(--code-punctuation);
   }
 
-  .code-block .token:is(.attr-name, .class-name, .boolean, .constant, .number, .atrule) {
+  .code-tokens .token:is(.attr-name, .class-name, .boolean, .constant, .number, .atrule) {
     color: var(--code-literal);
   }
 
-  .code-block .token.maybe-class-name {
+  .code-tokens .token.maybe-class-name {
     color: var(--code-maybe-class);
   }
 
-  .code-block .token.keyword {
+  .code-tokens .token.keyword {
     color: var(--code-keyword);
   }
 
-  .code-block .token:is(.property, .tag, .symbol, .deleted) {
+  .code-tokens .token:is(.property, .tag, .symbol, .deleted) {
     color: var(--code-property);
   }
 
-  .code-block .token:is(.selector, .string, .char, .builtin, .inserted, .regex, .attr-value) {
+  .code-tokens .token:is(.selector, .string, .char, .builtin, .inserted, .regex, .attr-value) {
     color: var(--code-string);
   }
 
-  .code-block .token:is(.variable, .operator, .function) {
+  .code-tokens .token:is(.variable, .operator, .function) {
     color: var(--code-function);
   }
 
-  .code-block .token.url {
+  .code-tokens .token.url {
     color: var(--code-url);
   }
 
-  .code-block .token.deleted {
+  .code-tokens .token.deleted {
     text-decoration-line: line-through;
   }
 
-  .code-block .token.inserted {
+  .code-tokens .token.inserted {
     text-decoration-line: underline;
   }
 
-  .code-block .token:is(.important, .bold) {
+  .code-tokens .token:is(.important, .bold) {
     font-weight: bold;
   }
 

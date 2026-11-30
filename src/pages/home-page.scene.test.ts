@@ -8,7 +8,7 @@ import { CopyInstall, HomePage, HomePageMessage, WaitBeforeResetCopied } from '.
 const getStarted = HtmlLocator.role('button', { name: 'Get started' })
 const hideInstall = HtmlLocator.role('button', { name: 'Hide install command' })
 const installCommand = Locator.text('pnpm add effect @effect/ui@')
-const log = Locator.tag('ol')
+const card = (id: string) => Locator.attr('data-now', id)
 
 describe('HomePage scene', () => {
   it.effect('shows and hides the install command', () =>
@@ -29,30 +29,43 @@ describe('HomePage scene', () => {
     })
   )
 
-  it.effect('logs each message in the hero panel, newest first', () =>
+  it.effect('shows the latest message, its handler and the Model in the loop', () =>
     Effect.gen(function* () {
       const s = yield* HtmlScene.make(HomePage, {})
-      s.expect(Locator.text('Press Get started: the message lands here.'))
-        .toHaveText(/Press Get started/)
-        .expect(log)
-        .toBeAbsent()
+      s.expect(card('message'))
+        .toHaveText(/No message yet/)
+        .expect(card('model'))
+        .toHaveText(/installOpen: false/)
         .click(getStarted)
-        .expect(log)
-        .toHaveText(/^1ToggledInstallinstallOpen: true$/)
+        .expect(card('message'))
+        .toHaveText(/^ToggledInstallMessage 1, sent by a press\.$/)
+        .expect(card('update'))
+        .toHaveText(/^ToggledInstall: \(\$\) =>/)
+        .expect(card('model'))
+        .toHaveText(/installOpen: true/)
+        .expect(card('view'))
+        .toHaveText(/^Hide install commandLearn morepnpm add effect…Copy$/)
         .click(hideInstall)
-        .expect(log)
-        .toHaveText(/^2ToggledInstallinstallOpen: false1ToggledInstallinstallOpen: true$/)
+        .expect(card('message'))
+        .toHaveText(/Message 2, sent by a press/)
+        .expect(card('view'))
+        .toHaveText(/^Get startedLearn more$/)
     })
   )
 
-  it.effect("prints the hero's current Model in the panel", () =>
+  it.effect('says which Command sent a message', () =>
     Effect.gen(function* () {
       const s = yield* HtmlScene.make(HomePage, {})
-      s.expect(Locator.tag('pre'))
-        .toHaveText(/installOpen: false/)
-        .click(getStarted)
-        .expect(Locator.tag('pre'))
-        .toHaveText(/installOpen: true/)
+      s.click(getStarted)
+        .click(HtmlLocator.role('button', { name: 'Copy' }))
+        .resolve(CopyInstall, HomePageMessage.SucceededCopyInstall())
+        .expect(card('message'))
+        .toHaveText(/^SucceededCopyInstallMessage 3, sent by the CopyInstall Command\.$/)
+        .expect(card('view'))
+        .toHaveText(/Copied$/)
+        .resolve(WaitBeforeResetCopied, HomePageMessage.CompletedWaitBeforeResetCopied())
+        .expect(card('message'))
+        .toHaveText(/sent by the WaitBeforeResetCopied Command/)
     })
   )
 

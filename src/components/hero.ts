@@ -14,8 +14,8 @@ export interface HeroOptions<M> {
 }
 
 /**
- * The home hero: the pitch and the calls to action on the left, and on the
- * right the page's own update loop, running live as the buttons are pressed.
+ * The home hero: the pitch and the calls to action, centred, and beneath them
+ * the page's own update loop, running live as the buttons are pressed.
  */
 export const Hero = <M>(h: Html.H<M>, options: HeroOptions<M>) =>
   h.section
@@ -27,7 +27,7 @@ export const Hero = <M>(h: Html.H<M>, options: HeroOptions<M>) =>
         h.p
           .class('lede')
           .children(
-            'Every press is a message. update works out the next Model, the view follows, and side effects run as Commands. The panel shows this hero doing exactly that, live.'
+            'Every press is a message. Update works out the next Model, the view follows, and side effects run as Commands. Press Get started to see it in action.'
           ),
         h.div.class('ctas').children(
           // Primary CTA: an action on this page, so it is a Button.
@@ -38,25 +38,24 @@ export const Hero = <M>(h: Html.H<M>, options: HeroOptions<M>) =>
           // Secondary CTA: it goes somewhere, so it is a link styled as a button.
           ButtonLink(h, '#about', { size: 'lg', variant: 'outlined' }).children('Learn more')
         ),
-        options.installOpen
-          ? h.div
-              .class('install')
-              .attr('id', 'install')
-              .children(
-                h.code.children(INSTALL),
-                Button(h, {
-                  variant: 'text',
-                  size: 'sm',
-                  intent: 'noeffect',
-                  onPress: options.onCopyInstall,
-                })
-                  .class('install-copy')
-                  .children(options.copied ? 'Copied' : 'Copy')
-              )
-          : null
+        h.div.class('install-slot').children(
+          options.installOpen
+            ? h.div
+                .class('install')
+                .attr('id', 'install')
+                .children(
+                  h.code.children(INSTALL),
+                  Button(h, {
+                    variant: 'text',
+                    size: 'sm',
+                    intent: 'noeffect',
+                    onPress: options.onCopyInstall,
+                  })
+                    .class('install-copy')
+                    .children(options.copied ? 'Copied' : 'Copy')
+                )
+            : null
+        )
       ),
-      MessageLoop(h, {
-        model: { installOpen: options.installOpen, copied: options.copied },
-        log: options.log,
-      })
+      MessageLoop(h, { log: options.log })
     )
