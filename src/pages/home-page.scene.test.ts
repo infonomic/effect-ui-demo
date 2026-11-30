@@ -5,7 +5,7 @@ import { describe, it } from '@effect/vitest'
 
 import { CopyInstall, HomePage, HomePageMessage, WaitBeforeResetCopied } from './home-page.ts'
 
-const getStarted = HtmlLocator.role('button', { name: 'Get started' })
+const demoButton = HtmlLocator.role('button', { name: 'Demo' })
 const hideInstall = HtmlLocator.role('button', { name: 'Hide install command' })
 const installCommand = Locator.text('pnpm add effect @effect/ui@')
 const card = (id: string) => Locator.attr('data-now', id)
@@ -14,11 +14,11 @@ describe('HomePage scene', () => {
   it.effect('shows and hides the install command', () =>
     Effect.gen(function* () {
       const s = yield* HtmlScene.make(HomePage, {})
-      s.expect(getStarted)
+      s.expect(demoButton)
         .toHaveAttribute('aria-expanded', 'false')
         .expect(installCommand)
         .toBeAbsent()
-        .click(getStarted)
+        .click(demoButton)
         .expect(hideInstall)
         .toHaveAttribute('aria-expanded', 'true')
         .expect(installCommand)
@@ -36,7 +36,7 @@ describe('HomePage scene', () => {
         .toHaveText(/No message yet/)
         .expect(card('model'))
         .toHaveText(/installOpen: false/)
-        .click(getStarted)
+        .click(demoButton)
         .expect(card('message'))
         .toHaveText(/^ToggledInstallMessage 1, sent by a press\.$/)
         .expect(card('update'))
@@ -49,14 +49,14 @@ describe('HomePage scene', () => {
         .expect(card('message'))
         .toHaveText(/Message 2, sent by a press/)
         .expect(card('view'))
-        .toHaveText(/^Get startedLearn more$/)
+        .toHaveText(/^DemoLearn more$/)
     })
   )
 
   it.effect('says which Command sent a message', () =>
     Effect.gen(function* () {
       const s = yield* HtmlScene.make(HomePage, {})
-      s.click(getStarted)
+      s.click(demoButton)
         .click(HtmlLocator.role('button', { name: 'Copy' }))
         .resolve(CopyInstall, HomePageMessage.SucceededCopyInstall())
         .expect(card('message'))
@@ -72,7 +72,7 @@ describe('HomePage scene', () => {
   it.effect('copies the install command through the CopyInstall Command', () =>
     Effect.gen(function* () {
       const s = yield* HtmlScene.make(HomePage, {})
-      s.click(getStarted)
+      s.click(demoButton)
         .click(HtmlLocator.role('button', { name: 'Copy' }))
         .expectExact(CopyInstall)
         .resolve(CopyInstall, HomePageMessage.SucceededCopyInstall())

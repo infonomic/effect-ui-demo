@@ -29,13 +29,13 @@ export const Hero = <M>(h: Html.H<M>, options: HeroOptions<M>) =>
           .children(
             'Every press is a message. Update works out the next Model, the view follows, and side effects run as Commands.'
           ),
-        h.p.class('lede-hint').children('Press Get started to see it in action.'),
+        h.p.class('lede-hint').children('Press Demo to see it in action.'),
         h.div.class('ctas').children(
           // Primary CTA: an action on this page, so it is a Button.
           Button(h, { size: 'lg', onPress: options.onToggleInstall })
             .attr('aria-expanded', String(options.installOpen))
             .attr('aria-controls', 'install')
-            .children(options.installOpen ? 'Hide install command' : 'Get started'),
+            .children(options.installOpen ? 'Hide install command' : 'Demo'),
           // Secondary CTA: it goes somewhere, so it is a link styled as a button.
           ButtonLink(h, '#about', { size: 'lg', variant: 'outlined' }).children('Learn more')
         ),

@@ -51,7 +51,7 @@ const messageBody: Body = (h, entry) =>
   entry.n === 0
     ? [
         h.p.class('loop-big loop-big-idle').children('No message yet'),
-        h.p.class('loop-sub').children('Press Get started to send one.'),
+        h.p.class('loop-sub').children('Press Demo to send one.'),
       ]
     : [
         h.p.class('loop-big').children(entry.message),
@@ -88,7 +88,7 @@ const viewBody: Body = (h, entry) =>
         .children(
           h.span
             .class('loop-mini-button')
-            .children(entry.installOpen ? 'Hide install command' : 'Get started'),
+            .children(entry.installOpen ? 'Hide install command' : 'Demo'),
           h.span.class('loop-mini-link').children('Learn more')
         ),
       entry.installOpen
