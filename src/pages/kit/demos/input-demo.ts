@@ -1,13 +1,8 @@
 import { Schema } from 'effect'
 import { UiSchema } from '@effect/ui'
 import { Html } from '@effect/ui/html'
-import { Field, Input } from '@effect/ui-kit'
 
-import { errorTextClasses } from '@infonomic/uikit/classes/error-text'
-import { helpTextClasses } from '@infonomic/uikit/classes/help-text'
-import { inputClasses } from '@infonomic/uikit/classes/input'
-import { labelClasses } from '@infonomic/uikit/classes/label'
-
+import { TextField } from '../../../components/ui/text-field.ts'
 import { DemoPanel } from '../demo-panel.ts'
 
 const EMAIL = /^[^@\s]+@[^@\s]+\.[^@\s]+$/
@@ -29,59 +24,6 @@ export const InputDemoMessage = UiSchema.TaggedEnum({
 })
 export type InputDemoMessage = typeof InputDemoMessage.Type
 
-interface TextFieldOptions {
-  readonly key: string
-  readonly label: string
-  readonly value: string
-  readonly onUpdate?: (value: string) => InputDemoMessage
-  readonly help?: string
-  readonly error?: string
-  readonly disabled?: boolean
-  readonly placeholder?: string
-}
-
-/**
- * One labelled text field. The Effect kit Field writes the ids, `for`,
- * `aria-describedby`, `aria-invalid` and the error's alert role; the uikit
- * classes draw the wrapper, label, field and the help or error text.
- */
-const TextField = (h: Html.H<InputDemoMessage>, options: TextFieldOptions) => {
-  const invalid = options.error !== undefined
-  const disabled = options.disabled === true
-  return Field(h, {
-    key: options.key,
-    props: {
-      invalid,
-      disabled,
-      described: options.help !== undefined,
-      filled: options.value !== '',
-    },
-    view: (field) =>
-      field.root(h.div.class(inputClasses.wrapper)).children(
-        field
-          .label(h.label.class(`${labelClasses.root({ size: 'md' })} ${inputClasses.label}`))
-          .children(options.label),
-        h.div.class(inputClasses.container).children(
-          Input(h, {
-            element: field.control(
-              h.input.class(inputClasses.root({ size: 'md', error: invalid }))
-            ),
-            props: { value: options.value, disabled },
-            ...(options.onUpdate === undefined
-              ? {}
-              : { onUpdate: ({ value }) => options.onUpdate?.(value) }),
-          }).attr('placeholder', options.placeholder)
-        ),
-        options.help === undefined
-          ? null
-          : field
-              .description(h.p.class(`${helpTextClasses({ size: 'md' })} ${inputClasses.helpText}`))
-              .children(options.help),
-        field.error(h.p.class(errorTextClasses({ size: 'md' })))?.children(options.error ?? '')
-      ),
-  })
-}
-
 /** Text fields: plain, with help text, invalid with an error, and disabled. */
 export const InputDemo = Html.component({
   name: 'InputDemo',
@@ -99,7 +41,7 @@ export const InputDemo = Html.component({
       id: 'input',
       title: 'Input',
       description:
-        'The Effect kit Field and Input, with uikit input, label, help and error text classes.',
+        'The TextField adapter: the Effect kit Field and Input, with uikit input, label, help and error text classes.',
       children: [
         TextField(h, {
           key: 'name',
@@ -118,6 +60,7 @@ export const InputDemo = Html.component({
         TextField(h, {
           key: 'email',
           label: 'Email',
+          type: 'email',
           value: model.email,
           onUpdate: (value) => InputDemoMessage.UpdatedEmailInput({ value }),
           ...(isInvalidEmail(model.email)

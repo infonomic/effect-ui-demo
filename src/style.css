@@ -941,35 +941,6 @@
     fill: var(--red-400);
   }
 
-  .faq-question {
-    justify-content: space-between;
-    gap: 1rem;
-    padding: 0.625rem 0;
-    font: inherit;
-    font-size: 0.875rem;
-    font-weight: 500;
-    text-align: start;
-    background: none;
-    border: 0;
-    border-bottom: 1px solid var(--border-color);
-    color: inherit;
-  }
-
-  .faq-question::after {
-    content: "+";
-    color: var(--muted);
-  }
-
-  .faq-question[data-panel-open]::after {
-    content: "\2212";
-  }
-
-  .faq-answer p {
-    margin: 0;
-    padding: 0.75rem 0;
-    color: var(--muted);
-  }
-
   .site-footer {
     padding: 0 clamp(1rem, 4vw, 3rem) 2rem;
     color: var(--muted);

@@ -8,6 +8,7 @@ import { labelClasses } from '@infonomic/uikit/classes/label'
 import { selectClasses } from '@infonomic/uikit/classes/select'
 
 import { CheckIcon } from './check-icon.ts'
+import { defined } from './defined.ts'
 
 /** One option: its value, its label, and whether it can be picked. */
 export interface SelectOption {
@@ -59,16 +60,20 @@ const Chevron = <Msg>(h: Html.H<Msg>) =>
  */
 export const Select = <Msg>(h: Html.H<Msg>, options: SelectOptions<Msg>) =>
   KitSelect(h, {
-    ...(options.key === undefined ? {} : { key: options.key }),
+    ...defined({ key: options.key }),
     props: {
       open: options.open,
       value: options.value,
-      items: options.items.map(({ value, label, disabled }) =>
-        disabled === undefined ? { value, label } : { value, label, disabled }
-      ),
-      ...(options.placeholder === undefined ? {} : { placeholder: options.placeholder }),
-      ...(options.name === undefined ? {} : { name: options.name }),
-      ...(options.disabled === undefined ? {} : { disabled: options.disabled }),
+      items: options.items.map(({ value, label, disabled }) => ({
+        value,
+        label,
+        ...defined({ disabled }),
+      })),
+      ...defined({
+        placeholder: options.placeholder,
+        name: options.name,
+        disabled: options.disabled,
+      }),
     },
     onEmit: {
       RequestedOpen: () => options.onRequestOpen(),

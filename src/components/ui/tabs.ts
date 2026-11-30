@@ -5,6 +5,8 @@ import { Tabs as KitTabs } from '@effect/ui-kit'
 import { buttonClasses } from '@infonomic/uikit/classes/button'
 import { tabsClasses } from '@infonomic/uikit/classes/tabs'
 
+import { defined } from './defined.ts'
+
 /** One tab: its value, the text on its button, and whether it can be picked. */
 export interface TabsItem {
   readonly value: string
@@ -32,12 +34,10 @@ export interface TabsOptions<Msg, T extends TabsItem> {
  */
 export const Tabs = <Msg, T extends TabsItem>(h: Html.H<Msg>, options: TabsOptions<Msg, T>) =>
   KitTabs(h, {
-    ...(options.key === undefined ? {} : { key: options.key }),
+    ...defined({ key: options.key }),
     props: {
       value: options.value,
-      tabs: options.tabs.map(({ value, disabled }) =>
-        disabled === undefined ? { value } : { value, disabled }
-      ),
+      tabs: options.tabs.map(({ value, disabled }) => ({ value, ...defined({ disabled }) })),
     },
     onEmit: { Selected: ({ value }) => options.onSelect(value) },
     view: (tabsParts) =>
