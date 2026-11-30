@@ -9,6 +9,7 @@ import { BadgeDemo } from './demos/badge-demo.ts'
 import { ButtonDemo } from './demos/button-demo.ts'
 import { CheckboxDemo } from './demos/checkbox-demo.ts'
 import { ChipDemo } from './demos/chip-demo.ts'
+import { CodeDemo } from './demos/code-demo.ts'
 import { DrawerDemo } from './demos/drawer-demo.ts'
 import { DropdownDemo } from './demos/dropdown-demo.ts'
 import { InputDemo } from './demos/input-demo.ts'
@@ -51,6 +52,7 @@ export const KitPage = Html.component({
           ),
         h.div.class('demo-grid').onMount(LayOutMasonry()).children(
           ButtonDemo(h),
+          CodeDemo(h, {}),
           TabsDemo(h, {}),
           AccordionDemo(h, {}),
           // Forms

@@ -197,6 +197,9 @@ importers:
       effect:
         specifier: ^4.1.7
         version: 4.1.7
+      prismjs:
+        specifier: ^1.30.0
+        version: 1.30.0
     devDependencies:
       '@biomejs/biome':
         specifier: ^2.6.9
@@ -204,6 +207,9 @@ importers:
       '@effect/vitest':
         specifier: ^4.1.7
         version: 4.1.7(effect@4.1.7)(vitest@5.1.2(vite@8.4.0))
+      '@types/prismjs':
+        specifier: ^1.26.6
+        version: 1.26.6
       postcss:
         specifier: ^8.5.34
         version: 8.5.34
@@ -819,6 +825,10 @@ packages:
     peerDependencies:
       react: '>=16.0.0'
 
+  prismjs@1.30.0:
+    resolution: {integrity: sha512-DEvV2ZF2r2/63V+tK8hQvrR2ZGn10srHbXviTlcv7Kpzw8jWiNTqbVgjO3IY8RxrrOUF8VPMQQFysYYYv0YZxw==}
+    engines: {node: '>=6'}
+
   react-day-picker@10.0.2:
     resolution: {integrity: sha512-QetiKtZWE9Uaw/pM/SYNv6WPYOTRnSJ2puL0GgwkmUFMIwiY0dtjH1W4B7DOVXVNQM0ZOClGpH/heOfBSzWeiA==}
     engines: {node: '>=18'}
@@ -1371,6 +1381,8 @@ snapshots:
       '@types/prismjs': 1.26.6
       clsx: 2.1.1
       react: 19.3.1
+
+  prismjs@1.30.0: {}
 
   react-day-picker@10.0.2(react@19.3.1):
     dependencies:

@@ -32,9 +32,9 @@ TypeScript 7, Effect 4.
 | `src/pages/home-page.ts` | The page at `/`: hero and About. |
 | `src/pages/kit/kit-page.ts` | The page at `/kit`: a grid of demo panels (`demo-panel.ts`, a uikit Card), packed as masonry by the `lay-out-masonry.ts` mount. |
 | `src/pages/kit/demos/` | One demo per file: a stateful component, or a view function for static markup. |
-| `src/services/` | Platform services with their browser Layers: `color-theme.ts` (`ColorTheme`: the `.dark` class, the saved choice, the OS setting). |
+| `src/services/` | Platform services with their browser Layers: `color-theme.ts` (`ColorTheme`: the `.dark` class, the saved choice, the OS setting) and `clipboard.ts` (`Clipboard`: writing text). |
 | `src/components/` | Shared stateless view functions (`app-bar.ts` exports `AppBar`, and so on) and the nav's `links.ts`. |
-| `src/components/ui/` | Adapters: an `@effect/ui-kit` component drawn with `@infonomic/uikit` classes (`button.ts`, `modal.ts`), and the uikit's status and close icons (`intent-icon.ts`). |
+| `src/components/ui/` | Adapters: an `@effect/ui-kit` component drawn with `@infonomic/uikit` classes (`button.ts`, `modal.ts`), the uikit's status and close icons (`intent-icon.ts`), and `code-block.ts`: Prism-highlighted code in the Byline One Light and One Dark palettes, with a copy button. |
 | `src/assets/` | Static assets bundled by Vite, such as the Effect logo used for the app bar branding. |
 | `src/index.ts` | The original hello-world Effect program; not part of the site. |
 | `src/style.css` | Imports the uikit's global CSS, then the site styles in `@layer components`. |
@@ -110,6 +110,12 @@ Verification is lint, typecheck, tests, build, and serving the build (the
   reading the same key. Both also set a `.light` class, `color-scheme` and the
   `color-scheme` meta tag, as the Infonomic sites' switcher does, and the
   toggle draws both icons so CSS picks the right one from first paint.
+- **Highlighted code** uses `prismjs` directly (no React): `tokenize` in
+  `src/components/ui/code-block.ts` is pure, and `CodeBlock` renders the
+  tokens with Prism's `token <type>` classes. Load another language by
+  importing its component (`prismjs/components/prism-<lang>.js`) and declaring
+  it in `src/types/prismjs-components.d.ts`. The Code panel shows real files
+  through Vite `?raw` imports.
 - **A demo's own CSS** goes in `src/pages/kit/demos/<name>-demo.css`, imported
   by the demo and wrapped in a named layer.
 

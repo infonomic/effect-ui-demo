@@ -1,0 +1,152 @@
+/*
+ * Highlighted code, after the Byline CMS code block
+ * (infonomic.io apps/webapp/src/ui/byline/components/code): the Prism One Light
+ * and One Dark palettes as variables, switched by the `.dark` class on <html>,
+ * and Prism's token classes mapped onto them as its `theme.ts` maps them.
+ */
+@layer components {
+  .code-block {
+    /* Prism One Light. */
+    --code-background: hsl(230, 1%, 98%);
+    --code-text: hsl(230, 8%, 24%);
+    --code-comment: hsl(230, 4%, 64%);
+    --code-literal: hsl(35, 99%, 36%);
+    --code-keyword: hsl(301, 63%, 40%);
+    --code-property: hsl(5, 74%, 59%);
+    --code-string: hsl(119, 34%, 47%);
+    --code-function: hsl(221, 87%, 60%);
+    --code-url: hsl(198, 99%, 37%);
+    --code-punctuation: var(--code-string);
+    --code-maybe-class: var(--code-text);
+    --code-border: color-mix(in srgb, var(--theme-400) 20%, white);
+    --code-scroll-thumb: color-mix(in srgb, var(--theme-400) 40%, white);
+    --code-scroll-track: color-mix(in srgb, var(--theme-400) 8%, white);
+
+    position: relative;
+    min-width: 0;
+    border: 1px solid var(--code-border);
+    border-radius: var(--border-radius-md);
+    background: var(--code-background);
+    overflow: hidden;
+    color-scheme: light;
+  }
+
+  :root.dark .code-block {
+    /* Prism One Dark syntax colours, on Byline's dark code surface. */
+    --code-background: color-mix(in srgb, var(--gray-950) 80%, transparent);
+    --code-text: hsl(220, 14%, 71%);
+    --code-comment: hsl(220, 10%, 40%);
+    --code-literal: hsl(29, 54%, 61%);
+    --code-keyword: hsl(286, 60%, 67%);
+    --code-property: hsl(355, 65%, 65%);
+    --code-string: hsl(95, 38%, 62%);
+    --code-function: hsl(207, 82%, 66%);
+    --code-url: hsl(187, 47%, 55%);
+    --code-punctuation: var(--code-text);
+    --code-maybe-class: var(--code-literal);
+    --code-border: var(--theme-600);
+    --code-scroll-thumb: var(--theme-400);
+    --code-scroll-track: var(--theme-900);
+
+    color-scheme: dark;
+  }
+
+  .code-scroller {
+    margin: 0;
+    padding: 1rem 1.125rem;
+    max-height: 26rem;
+    overflow: auto;
+    color: var(--code-text);
+    background: none;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 0.8125rem;
+    line-height: 1.6;
+    tab-size: 2;
+    scrollbar-color: var(--code-scroll-thumb) var(--code-scroll-track);
+    scrollbar-width: thin;
+  }
+
+  .code-scroller:focus-visible {
+    outline: 2px solid var(--primary);
+    outline-offset: -2px;
+  }
+
+  .code-scroller code {
+    font: inherit;
+    white-space: pre;
+  }
+
+  /* Token colours, as Byline's theme.ts maps Prism's token types. */
+  .code-block .token:is(.comment, .prolog, .cdata) {
+    color: var(--code-comment);
+    font-style: italic;
+  }
+
+  .code-block .token:is(.doctype, .entity, .important) {
+    color: var(--code-text);
+  }
+
+  .code-block .token.punctuation {
+    color: var(--code-punctuation);
+  }
+
+  .code-block .token:is(.attr-name, .class-name, .boolean, .constant, .number, .atrule) {
+    color: var(--code-literal);
+  }
+
+  .code-block .token.maybe-class-name {
+    color: var(--code-maybe-class);
+  }
+
+  .code-block .token.keyword {
+    color: var(--code-keyword);
+  }
+
+  .code-block .token:is(.property, .tag, .symbol, .deleted) {
+    color: var(--code-property);
+  }
+
+  .code-block .token:is(.selector, .string, .char, .builtin, .inserted, .regex, .attr-value) {
+    color: var(--code-string);
+  }
+
+  .code-block .token:is(.variable, .operator, .function) {
+    color: var(--code-function);
+  }
+
+  .code-block .token.url {
+    color: var(--code-url);
+  }
+
+  .code-block .token.deleted {
+    text-decoration-line: line-through;
+  }
+
+  .code-block .token.inserted {
+    text-decoration-line: underline;
+  }
+
+  .code-block .token:is(.important, .bold) {
+    font-weight: bold;
+  }
+
+  /* The copy button: top right, shown on hover or focus, as in Byline. */
+  .code-copy {
+    position: absolute;
+    top: 0.5rem;
+    right: 0.5rem;
+    z-index: 1;
+    opacity: 0;
+    transition: opacity 150ms ease;
+  }
+
+  .code-block:hover .code-copy,
+  .code-block:focus-within .code-copy {
+    opacity: 1;
+  }
+
+  .code-copy-icon {
+    width: 1rem;
+    height: 1rem;
+  }
+}
