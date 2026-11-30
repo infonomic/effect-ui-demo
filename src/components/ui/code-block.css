@@ -157,4 +157,13 @@
     width: 1.25rem;
     height: 1.25rem;
   }
+
+  /* A size between the uikit's xs (26px) and sm (32px): 28px, with 3px padding and a 1px
+     border around the 20px icon. */
+  .code-copy .infonomic-copy-button {
+    width: 1.75rem;
+    height: 1.75rem;
+    min-height: 1.75rem;
+    padding: 3px;
+  }
 }
