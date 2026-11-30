@@ -21,23 +21,15 @@
     line-height: 1;
   }
 
-  /*
-   * The title sits in the header row, beside the close button: the header's
-   * padding already lines it up with the description, so drop its own.
-   */
-  .infonomic-toast-header {
+  /* The post time, as the React Toast's header shows it (`text-sm`). */
+  .infonomic-toast-header .toast-time {
+    font-size: 0.875rem;
+    color: var(--muted);
+  }
+
+  /* The intent icon beside the title. */
+  .infonomic-toast-title {
     align-items: center;
-  }
-
-  .infonomic-toast-header .infonomic-toast-title {
-    flex: 1;
-    min-width: 0;
     gap: 0.375rem;
-    margin: 0;
-    padding: 0;
-  }
-
-  .infonomic-toast-header .infonomic-toast-close {
-    margin-top: 0;
   }
 }
