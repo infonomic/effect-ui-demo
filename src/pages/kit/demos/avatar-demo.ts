@@ -1,10 +1,8 @@
 import './avatar-demo.css'
 
 import type { Html } from '@effect/ui/html'
-import { Avatar } from '@effect/ui-kit'
 
-import { avatarClasses } from '@infonomic/uikit/classes/avatar'
-
+import { Avatar } from '../../../components/ui/avatar.ts'
 import { DemoPanel } from '../demo-panel.ts'
 
 // An inline picture, so the demo makes no network request.
@@ -14,13 +12,13 @@ const picture = `data:image/svg+xml,${encodeURIComponent(
 
 const people = [
   { id: 'picture', name: 'Ada Lovelace', initials: 'AL', src: picture },
-  { id: 'initials', name: 'Grace Hopper', initials: 'GH', src: undefined },
+  { id: 'initials', name: 'Grace Hopper', initials: 'GH' },
   { id: 'broken', name: 'Alan Turing', initials: 'AT', src: 'data:image/png;base64,' },
 ] as const
 
 /**
- * The Effect kit Avatar: it loads the picture and shows the initials while it
- * loads, when there is none, and when it fails (the third has a broken source).
+ * Three avatars: a loaded picture, initials when there is none, and initials
+ * when it fails (the third has a broken source).
  */
 export const AvatarDemo = <M>(h: Html.H<M>) =>
   DemoPanel(h, {
@@ -29,27 +27,11 @@ export const AvatarDemo = <M>(h: Html.H<M>) =>
     description: 'A loaded picture, initials with no picture, and initials for a broken one.',
     children: [
       h.div.class('demo-row').children(
-        people.map((person) =>
+        people.map(({ id, ...person }) =>
           h.span
-            .key(person.id)
+            .key(id)
             .class('demo-avatar')
-            .children(
-              Avatar(h, {
-                key: person.id,
-                props: person.src === undefined ? {} : { src: person.src },
-                view: (avatar) =>
-                  avatar
-                    .root(h.span.class(avatarClasses.root))
-                    .children(
-                      avatar.image(h.img.class(avatarClasses.image).attr('alt', person.name)),
-                      avatar
-                        .fallback(h.span.class(avatarClasses.fallback))
-                        ?.attr('role', 'img')
-                        .attr('aria-label', person.name)
-                        .children(h.span.class(avatarClasses.text).children(person.initials))
-                    ),
-              })
-            )
+            .children(Avatar(h, { key: id, ...person }))
         )
       ),
     ],

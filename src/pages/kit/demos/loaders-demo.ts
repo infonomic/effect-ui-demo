@@ -2,17 +2,9 @@ import './loaders-demo.css'
 
 import type { Html } from '@effect/ui/html'
 
-import { loaderEllipsisClasses, loaderEllipsisVariables } from '@infonomic/uikit/classes/ellipses'
-import { loaderRingClasses, loaderRingVariables } from '@infonomic/uikit/classes/ring'
-import { shimmerClasses } from '@infonomic/uikit/classes/shimmer'
-import { loaderSpinnerClasses, loaderSpinnerVariables } from '@infonomic/uikit/classes/spinner'
-
+import { LoaderEllipsis, LoaderRing, LoaderSpinner } from '../../../components/ui/loaders.ts'
+import { Shimmer, ShimmerGroup } from '../../../components/ui/shimmer.ts'
 import { DemoPanel } from '../demo-panel.ts'
-
-const times = (count: number) => Array.from({ length: count }, (_, index) => index)
-
-const Loader = <M>(h: Html.H<M>, label: string) =>
-  h.div.attr('role', 'status').attr('aria-label', label)
 
 /** The three loaders, sized and coloured by their CSS variables, and a shimmer. */
 export const LoadersDemo = <M>(h: Html.H<M>) =>
@@ -22,45 +14,24 @@ export const LoadersDemo = <M>(h: Html.H<M>) =>
     description:
       'Ring, ellipsis and spinner, sized and coloured by inline variables; then a shimmer.',
     children: [
-      h.div.class('demo-row demo-loaders').children(
-        Loader(h, 'Loading (ring)')
-          .class(loaderRingClasses.root)
-          .style(loaderRingVariables({ size: 32, color: 'var(--primary)' }))
-          .children(times(4).map((index) => h.div.key(String(index)).class(loaderRingClasses.arc))),
-        Loader(h, 'Loading (ellipsis)')
-          .class(loaderEllipsisClasses.root)
-          .style(loaderEllipsisVariables({ size: 40, color: 'var(--foreground)' }))
-          .children(
-            times(4).map((index) => h.div.key(String(index)).class(loaderEllipsisClasses.dot))
-          ),
-        Loader(h, 'Loading (spinner)')
-          .class(loaderSpinnerClasses.root)
-          .style(loaderSpinnerVariables({ size: 28, color: 'var(--muted)' }))
-          .children(
-            times(12).map((index) =>
-              h.div
-                .key(String(index))
-                .class(loaderSpinnerClasses.blade)
-                .children(h.div.class(loaderSpinnerClasses.bladeInner))
-            )
-          )
-      ),
+      h.div
+        .class('demo-row demo-loaders')
+        .children(
+          LoaderRing(h, { label: 'Loading (ring)', size: 32, color: 'var(--primary)' }),
+          LoaderEllipsis(h, { label: 'Loading (ellipsis)', size: 40, color: 'var(--foreground)' }),
+          LoaderSpinner(h, { label: 'Loading (spinner)', size: 28, color: 'var(--muted)' })
+        ),
       h.div
         .class('demo-shimmer')
         .attr('aria-hidden', 'true')
         .children(
-          h.div
-            .class(shimmerClasses.root({ variant: 'circular' }))
-            .attr('style', 'width:40px;height:40px'),
-          h.div
-            .class(shimmerClasses.container)
-            .attr('style', 'width:100%')
-            .children(
-              h.div
-                .class(shimmerClasses.root({ variant: 'text' }))
-                .attr('style', 'width:100%;margin-bottom:0.5rem'),
-              h.div.class(shimmerClasses.root({ variant: 'text' })).attr('style', 'width:75%')
-            )
+          Shimmer(h, { variant: 'circular', width: '40px', height: '40px' }),
+          ShimmerGroup(h, {
+            children: [
+              Shimmer(h, { variant: 'text', width: '100%' }).class('demo-shimmer-line'),
+              Shimmer(h, { variant: 'text', width: '75%' }),
+            ],
+          })
         ),
     ],
   })

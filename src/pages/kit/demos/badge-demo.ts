@@ -1,7 +1,6 @@
 import type { Html } from '@effect/ui/html'
 
-import { badgeClasses } from '@infonomic/uikit/classes/badge'
-
+import { Badge } from '../../../components/ui/badge.ts'
 import { DemoPanel } from '../demo-panel.ts'
 
 const intents = [
@@ -23,17 +22,10 @@ export const BadgeDemo = <M>(h: Html.H<M>) =>
     children: [
       h.div
         .class('demo-row')
-        .children(
-          intents.map((intent) =>
-            h.span.key(intent).class(badgeClasses({ intent })).children(intent)
-          )
-        ),
+        .children(intents.map((intent) => Badge(h, { intent }).key(intent).children(intent))),
       h.p.children(
         'Inbox ',
-        h.span
-          .class(badgeClasses({ intent: 'danger' }))
-          .attr('aria-label', '12 unread')
-          .children('12')
+        Badge(h, { intent: 'danger' }).attr('aria-label', '12 unread').children('12')
       ),
     ],
   })

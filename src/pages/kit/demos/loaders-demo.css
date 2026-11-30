@@ -9,4 +9,12 @@
     align-items: center;
     gap: 0.75rem;
   }
+
+  .demo-shimmer > :last-child {
+    width: 100%;
+  }
+
+  .demo-shimmer-line {
+    margin-bottom: 0.5rem;
+  }
 }
