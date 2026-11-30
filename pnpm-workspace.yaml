@@ -1,2 +1,3 @@
 minimumReleaseAgeExclude:
   - '@infonomic/uikit@7.0.0'
+  - '@infonomic/uikit@7.1.0'

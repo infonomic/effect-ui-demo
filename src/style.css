@@ -1033,15 +1033,6 @@
  */
 @layer overrides {
   /*
-   * The Effect kit keeps an outgoing tab panel, with data-ending-style, while
-   * its exit plays; the uikit only hides [data-hidden]. With no exit animation
-   * that leaves both panels showing for a frame. Hide the outgoing one at once.
-   */
-  .infonomic-tabs-content[data-ending-style] {
-    display: none;
-  }
-
-  /*
    * The Code panel's tabs are file names, which the uikit keeps on one line
    * each. Three of them are wider than a phone, so let the list wrap: each
    * tab keeps its own width and the row's spare space is shared out.
@@ -1053,16 +1044,6 @@
   .code-tabs .infonomic-tabs-trigger {
     flex: 1 1 auto;
     width: auto;
-  }
-
-  /*
-   * The uikit closes an accordion panel with a keyframe animation whose fill
-   * mode is none. The Effect kit removes the panel on the frame after the
-   * animation ends, so the finished panel snaps back to full height for that
-   * frame. Hold the closed height until the panel is gone.
-   */
-  .infonomic-accordion-content[data-ending-style] {
-    animation-fill-mode: forwards;
   }
 
   /* Kit page: lighter card headings and a smaller description. */

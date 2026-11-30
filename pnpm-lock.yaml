@@ -192,8 +192,8 @@ importers:
         specifier: https://pkg.pr.new/Effect-TS/ui/@effect/ui-kit@1b89db4
         version: https://pkg.pr.new/Effect-TS/ui/@effect/ui-kit@1b89db4(@effect/ui@https://pkg.pr.new/Effect-TS/ui/@effect/ui@1b89db4(effect@4.1.7))(effect@4.1.7)
       '@infonomic/uikit':
-        specifier: ^7.0.0
-        version: 7.0.0(@date-fns/tz@1.5.0)(postcss@8.5.34)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+        specifier: ^7.1.0
+        version: 7.1.0(@date-fns/tz@1.5.0)(postcss@8.5.34)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
       effect:
         specifier: ^4.1.7
         version: 4.1.7
@@ -361,8 +361,8 @@ packages:
   '@floating-ui/utils@0.2.12':
     resolution: {integrity: sha512-HpCo8tmWzLVad5s2d19EhAz5zqrrQ6s69qd6moPMQvkOuSwDT1YgRfWSVuc4ennqrgv3OHppiOGMQ7oC13yIww==}
 
-  '@infonomic/uikit@7.0.0':
-    resolution: {integrity: sha512-r3zn+TMBukUYel3hUUXgQ5/LcHeF4uoImpdUYAG6Vnny9w1aT3Pl/CmVHZDBI2ib/swy3N9TDQ/KO/08XdqlvA==}
+  '@infonomic/uikit@7.1.0':
+    resolution: {integrity: sha512-VY/Ndzufgun12aMkHfd4lE3Wuh3xdS2LUQi7FXn4pzfkA6KZLs/oHhvrbnm1EtEqH5+icJp/NeD7zPzAliZ/DQ==}
     peerDependencies:
       postcss: ^8.4.0
       react: ^19.0.0
@@ -1090,7 +1090,7 @@ snapshots:
 
   '@floating-ui/utils@0.2.12': {}
 
-  '@infonomic/uikit@7.0.0(@date-fns/tz@1.5.0)(postcss@8.5.34)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)':
+  '@infonomic/uikit@7.1.0(@date-fns/tz@1.5.0)(postcss@8.5.34)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)':
     dependencies:
       '@base-ui/react': 1.9.0(@date-fns/tz@1.5.0)(date-fns@4.4.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
       clsx: 2.1.1
