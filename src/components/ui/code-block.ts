@@ -5,6 +5,8 @@ import type { Html } from '@effect/ui/html'
 
 import { buttonClasses } from '@infonomic/uikit/classes/button'
 import { copyButtonClasses } from '@infonomic/uikit/classes/copy-button'
+// Must come before `prismjs`: see prism-manual.ts.
+import './prism-manual.ts'
 import Prism from 'prismjs'
 import 'prismjs/components/prism-typescript.js'
 
@@ -31,16 +33,19 @@ const contentOf = (content: Prism.TokenStream): ReadonlyArray<PrismToken> =>
   typeof content === 'string' ? [content] : Array.isArray(content) ? content : [content]
 
 // Prism's own class names (`token keyword`), so the palette in code-block.css
-// reads like any Prism theme.
-const renderTokens = <M>(h: Html.H<M>, tokens: ReadonlyArray<PrismToken>, path: string) =>
-  tokens.map((token, index): View.Content<M> => {
-    const key = `${path}.${index}`
-    if (typeof token === 'string') return h.span.key(key).children(token)
+// reads like any Prism theme. Plain text stays a text node. No keys: a token
+// list is never reordered, and position keys would keep a token's old text
+// when the code changes (a Model that goes from `false` to `true`).
+const renderTokens = <M>(
+  h: Html.H<M>,
+  tokens: ReadonlyArray<PrismToken>
+): Array<string | View.Content<M>> =>
+  tokens.map((token): string | View.Content<M> => {
+    if (typeof token === 'string') return token
     const alias = token.alias === undefined ? [] : [token.alias].flat()
     return h.span
-      .key(key)
       .class(['token', token.type, ...alias].join(' '))
-      .children(renderTokens(h, contentOf(token.content), key))
+      .children(renderTokens(h, contentOf(token.content)))
   })
 
 const CopyIcon = <M>(h: Html.H<M>) =>
@@ -108,5 +113,5 @@ export const CodeBlock = <M>(h: Html.H<M>, { tokens, language, copy }: CodeBlock
     h.pre
       .class(`code-scroller language-${language}`)
       .attr('tabindex', '0')
-      .children(h.code.class(`language-${language}`).children(renderTokens(h, tokens, 't')))
+      .children(h.code.class(`language-${language}`).children(renderTokens(h, tokens)))
   )
