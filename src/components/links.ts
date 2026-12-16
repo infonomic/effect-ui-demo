@@ -9,7 +9,7 @@ export const navLinks: ReadonlyArray<{
 }> = [
   { id: 'home', label: 'Home', href: AppRoute.print(AppRoute.Home()) },
   { id: 'about', label: 'About', href: `${AppRoute.print(AppRoute.Home())}#about` },
-  { id: 'kit', label: 'Kit', href: AppRoute.print(AppRoute.Kit()) },
+  { id: 'kit', label: 'UI Kit', href: AppRoute.print(AppRoute.Kit()) },
 ]
 
 /** The nav entry for a route and its `#hash`, if any. */
