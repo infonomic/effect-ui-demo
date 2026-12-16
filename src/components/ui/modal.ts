@@ -34,7 +34,7 @@ export const Modal = <Msg>(h: Html.H<Msg>, options: ModalOptions<Msg>) =>
     view: (dialog) =>
       h.div(
         dialog
-          .portal(h.dialog)
+          .portal(h.div)
           ?.children(
             dialog.backdrop(h.div.class(modalClasses.backdrop)),
             dialog

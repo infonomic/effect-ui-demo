@@ -50,7 +50,7 @@ export const Drawer = <Msg>(h: Html.H<Msg>, options: DrawerOptions<Msg>) =>
           .trigger(h.button.class(buttonClasses({ variant: 'outlined' })))
           .children(options.triggerLabel),
         drawer
-          .portal(h.dialog)
+          .portal(h.div)
           ?.children(
             drawer.backdrop(h.div.class(drawerClasses.backdrop)),
             drawer

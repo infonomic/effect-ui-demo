@@ -33,7 +33,7 @@ export const Hero = <M>(h: Html.H<M>, options: HeroOptions<M>) =>
         h.div.class('ctas').children(
           // Primary CTA: an action on this page, so it is a Button.
           Button(h, { size: 'lg', onPress: options.onToggleInstall })
-            .attr('aria-expanded', String(options.installOpen))
+            .attr('aria-expanded', options.installOpen ? 'true' : 'false')
             .attr('aria-controls', 'install')
             .children(options.installOpen ? 'Hide install command' : 'Demo'),
           // Secondary CTA: it goes somewhere, so it is a link styled as a button.
